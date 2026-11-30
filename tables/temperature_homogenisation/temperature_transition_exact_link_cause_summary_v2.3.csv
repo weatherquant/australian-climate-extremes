@@ -1,0 +1,7 @@
+element,cause_category,linked_pairs,sign_agreement_fraction,median_raw_splice_artifact_c,median_official_adjustment_size_c,median_absolute_raw_splice_artifact_c,median_absolute_official_adjustment_size_c,median_absolute_size_difference_c,overlap_or_parallel_records
+tmax,merge_or_composite_change,36,0.833333333333333,-0.192969997480597,0.04,0.290121783149854,0.54,0.155519703979523,36
+tmax,move_or_relocation,19,1,-0.243606592949067,-0.29,0.432825087235063,0.46,0.0175147794170982,6
+tmax,statistical_only,1,1,0.385582629741251,0.36,0.385582629741251,0.36,0.0255826297412506,0
+tmin,merge_or_composite_change,38,0.947368421052632,-0.414745255627151,-0.565,0.531682841346514,0.605,0.0544213079627525,38
+tmin,move_or_relocation,24,1,-0.370249763673103,-0.365,0.616805825738369,0.59,0.0242909293544579,11
+tmin,statistical_only,1,1,-0.270715954523512,-0.27,0.270715954523512,0.27,0.000715954523511808,0
