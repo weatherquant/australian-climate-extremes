@@ -1,0 +1,8 @@
+figure,file_stem,report_section
+1,figure_01_why_homogenisation_is_needed,Why homogenisation is necessary
+2,figure_02_station_trends_raw_vs_homogenised,Effects at individual stations
+3,figure_03_real_source_transition_examples,The naive-stitching counterfactual
+4,figure_04_splice_artefact_vs_official_adjustment,Linking station transitions to official adjustments
+5,figure_05_national_trend_effects,Effect on long-term Australian trends
+6,figure_06_random_noise_vs_systematic_discontinuity,Could historical instruments or observation precision explain the result?
+7,figure_07_acorn_voronoi_network,Data and paired design
