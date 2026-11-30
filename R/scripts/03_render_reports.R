@@ -69,3 +69,9 @@ quarto::quarto_render(
   "analysis/99_research_overview.qmd"
 )
 
+######
+# Homogenisation
+quarto::quarto_render(
+  "analysis/temperature_homogenisation/99_temperature_homogenisation_overview.qmd"
+)
+
