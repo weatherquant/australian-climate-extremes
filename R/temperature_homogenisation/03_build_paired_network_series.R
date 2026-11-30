@@ -706,7 +706,8 @@ for (period_row in seq_len(nrow(period_definitions))) {
     eligibility <- station_year_anomalies[element == selected_element &
                                             year >= period_start &
                                             year <= period_end, {
-                                              paired_years <- year[is.finite(raw_anomaly) & is.finite(hom_anomaly)]
+                                              paired_years <- year[is.finite(raw_anomaly) &
+                                                                     is.finite(hom_anomaly)]
                                               
                                               valid_years <- length(paired_years)
                                               
