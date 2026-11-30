@@ -1,0 +1,4 @@
+element,stations,correlation_signed_sum_vs_trend_difference,correlation_largest_absolute_step_vs_absolute_trend_effect
+tmax,44,-0.495007046795651,0.310744405808155
+tmean,39,-0.491048995988918,0.391159559695512
+tmin,43,-0.557800148273844,0.299990827925124
