@@ -1,0 +1,4 @@
+window_days,episodes,complete_windows,median_observed_days,minimum_observed_days,median_coverage_fraction,minimum_coverage_fraction
+7,5630,3268,7,0,1,0
+14,5630,3268,14,0,1,0
+30,5630,3263,30,0,1,0
