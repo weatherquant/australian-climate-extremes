@@ -1,0 +1,7 @@
+response_id,tests,raw_p_below_0_05,fdr_global_below_0_05,fdr_within_response_below_0_05
+duration_days,8,1,0,0
+unique_stations,8,1,0,0
+maximum_simultaneous_stations,8,1,0,0
+maximum_area_km2,8,2,0,1
+maximum_rainfall_mm,8,4,0,1
+maximum_threshold_ratio,8,3,0,0

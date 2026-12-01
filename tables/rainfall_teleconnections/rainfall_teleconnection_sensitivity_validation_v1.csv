@@ -1,0 +1,14 @@
+metric,value
+Occurrence panel input,data-derived/rainfall_teleconnections/rainfall_monthly_occurrence_panel_v1.parquet
+Episode linkage input,data-derived/rainfall_teleconnections/rainfall_episodes_with_teleconnections_v1.parquet
+Seasonal-spatial effects input,data-derived/rainfall_teleconnections/rainfall_teleconnection_seasonal_spatial_effects_v1.parquet
+Complete monthly rows,876
+Seasonal interaction model observations,876
+Matched ENSO sensitivity months,872
+Matched modern SAM months,528
+Multi-day episode observations,5630
+Seasonal severity tests,48
+FDR method,BH
+Maximum absolute full-series residual ACF,0.074891941080892
+Rainfall exposure assumed,TRUE
+Primary interpretation,Catalogue-conditional inference: monthly rainfall exposure remains assumed adequate

@@ -1,0 +1,3 @@
+model_id,index_id,null_hypothesis,wald_chisq,degrees_of_freedom,p_value
+I1_nino34_dmi_by_season,nino34,"Equal nino34 slopes in DJF, MAM, JJA and SON",4.39081205921652,3,0.222238836337706
+I1_nino34_dmi_by_season,dmi,"Equal dmi slopes in DJF, MAM, JJA and SON",9.89424696951191,3,0.0194867993981795

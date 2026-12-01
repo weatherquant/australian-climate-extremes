@@ -1,0 +1,12 @@
+metric,value
+Occurrence panel input,data-derived/rainfall_teleconnections/rainfall_monthly_occurrence_panel_v1.parquet
+Episode linkage input,data-derived/rainfall_teleconnections/rainfall_episodes_with_teleconnections_v1.parquet
+Monthly rows,876
+Episode rows,5630
+Seasonal occurrence models,4
+Seasonal severity models,24
+Eligible states/territories,NSW;QLD;SA;TAS;VIC;WA
+State occurrence models,6
+Minimum state episodes,100
+Maximum absolute residual ACF,0.380653374343856
+Spatial membership rule,Non-exclusive states_ever_affected membership
