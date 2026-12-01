@@ -1,0 +1,5 @@
+index_id,index_name,units,baseline_months,baseline_mean,baseline_sd,baseline_first_date,baseline_last_date
+dmi,Dipole Mode Index,degrees_C,360,-0.0984361111111111,0.32030647984733,1981-01-01,2010-12-01
+nino34,Niño 3.4 SST anomaly,degrees_C,360,-0.000111111111111109,0.896753344814553,1981-01-01,2010-12-01
+sam_aao,Antarctic Oscillation index,standardised_index,360,0.0319025,0.985321169601023,1981-01-01,2010-12-01
+soi,Southern Oscillation Index,standardised_index,359,-0.285041782729805,1.17573247628499,1981-01-01,2010-12-01

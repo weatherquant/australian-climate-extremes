@@ -1878,11 +1878,6 @@ dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-04-01,0.2
 dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-05-01,0.146
 dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-06-01,0.265
 dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-07-01,0.539
-dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-08-01,-9999
-dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-09-01,-9999
-dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-10-01,-9999
-dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-11-01,-9999
-dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,2026-12-01,-9999
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,1870-01-01,-1
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,1870-02-01,-1.2
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,1870-03-01,-0.83
@@ -3764,9 +3759,6 @@ nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-06
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-07-01,1.9
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-08-01,2.37
 nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-09-01,2.63
-nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-10-01,-9999
-nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-11-01,-9999
-nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,2026-12-01,-9999
 sam_aao,Antarctic Oscillation index,NOAA Climate Prediction Center,standardised_index,1979-01-01,0.2088
 sam_aao,Antarctic Oscillation index,NOAA Climate Prediction Center,standardised_index,1979-02-01,0.3563
 sam_aao,Antarctic Oscillation index,NOAA Climate Prediction Center,standardised_index,1979-03-01,0.8992
@@ -4392,7 +4384,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-01-01,1.06
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-02-01,0.18
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-03-01,-0.75
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-04-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-05-01,-0.11
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-06-01,-1.1
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1870-07-01,0.17
@@ -4580,7 +4571,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1885-09-01,-0.43
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1885-10-01,-1.92
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1885-11-01,-1.55
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1885-12-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1886-01-01,-0.22
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1886-02-01,0
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1886-03-01,0.15
@@ -4683,7 +4673,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-04-01,1.1
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-05-01,-0.86
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-06-01,-0.01
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-07-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-08-01,-1.4
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-09-01,-0.24
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1894-10-01,0.31
@@ -4726,7 +4715,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1897-11-01,-0.96
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1897-12-01,1.04
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1898-01-01,0.65
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1898-02-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1898-03-01,2.02
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1898-04-01,1.34
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1898-05-01,-0.11
@@ -4997,7 +4985,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-06-01,0.4
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-07-01,0.92
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-08-01,0.44
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-09-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-10-01,-0.69
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-11-01,-0.19
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1920-12-01,0.99
@@ -5113,7 +5100,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-02-01,0.68
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-03-01,0.04
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-04-01,-0.33
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-05-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-06-01,-0.84
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-07-01,-0.4
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1930-08-01,-0.39
@@ -5148,7 +5134,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-01-01,-1.22
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-02-01,0.34
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-03-01,-0.35
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-04-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-05-01,0.74
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-06-01,-0.68
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1933-07-01,0.38
@@ -5324,7 +5309,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1947-09-01,1.1
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1947-10-01,-0.35
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1947-11-01,0.75
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1947-12-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1948-01-01,-0.43
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1948-02-01,-0.41
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1948-03-01,-0.6
@@ -5362,7 +5346,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1950-11-01,0.89
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1950-12-01,2.46
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1951-01-01,1.32
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1951-02-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1951-03-01,-0.71
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1951-04-01,-1.03
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1951-05-01,-1.29
@@ -5471,7 +5454,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1959-12-01,0.81
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-01-01,-0.05
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-02-01,-0.25
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-03-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-04-01,0.79
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-05-01,0.3
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1960-06-01,-0.47
@@ -5565,7 +5547,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1967-10-01,-0.17
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1967-11-01,-0.57
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1967-12-01,-0.78
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1968-01-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1968-02-01,0.77
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1968-03-01,-0.56
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1968-04-01,-0.31
@@ -5949,7 +5930,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1999-10-01,0.95
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1999-11-01,1.22
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,1999-12-01,1.37
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2000-01-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2000-02-01,1.24
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2000-03-01,0.88
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2000-04-01,1.76
@@ -6252,7 +6232,6 @@ soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Rese
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-01-01,0.26
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-02-01,0.7
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-03-01,0.88
-soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-04-01,-9999
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-05-01,0.42
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-06-01,0.16
 soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,2025-07-01,0.7

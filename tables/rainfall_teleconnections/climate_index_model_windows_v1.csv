@@ -1,0 +1,5 @@
+model_window_id,start_date,end_date,temporal_resolution,covariates,purpose
+historical_enso_iod,1950-01-01,2022-12-31,monthly_or_episode,nino34 + dmi,Primary long-period teleconnection model
+historical_soi_iod_sensitivity,1950-01-01,2022-12-31,monthly_or_episode,soi + dmi,Alternative atmospheric ENSO sensitivity
+modern_enso_iod_sam,1979-01-01,2022-12-31,monthly_or_episode,nino34 + dmi + sam_aao,Primary post-1979 multivariate model
+modern_enso_iod_sam_mjo,1979-01-01,2022-12-31,daily_or_episode,nino34 + dmi + sam_aao + rmm1 + rmm2 + amplitude,Event-scale post-1979 model including MJO

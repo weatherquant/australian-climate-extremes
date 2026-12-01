@@ -1,0 +1,5 @@
+index_id,index_name,source_organisation,units,expected_months,observed_native_months,observed_standardised_months,missing_months,first_observed_date,last_observed_date,baseline_mean,baseline_sd,baseline_months
+dmi,Dipole Mode Index,NOAA Physical Sciences Laboratory,degrees_C,876,876,876,0,1950-01-01,2022-12-01,-0.0984361111111111,0.32030647984733,360
+nino34,Niño 3.4 SST anomaly,NOAA Physical Sciences Laboratory,degrees_C,876,876,876,0,1950-01-01,2022-12-01,-0.000111111111111109,0.896753344814553,360
+sam_aao,Antarctic Oscillation index,NOAA Climate Prediction Center,standardised_index,876,528,528,348,1979-01-01,2022-12-01,0.0319025,0.985321169601023,360
+soi,Southern Oscillation Index,NOAA Physical Sciences Laboratory / Climatic Research Unit,standardised_index,876,872,872,4,1950-01-01,2022-12-01,-0.285041782729805,1.17573247628499,359

@@ -1,0 +1,2 @@
+expected_days,observed_days,missing_days,observed_fraction,active_fraction_observed,first_observed_date,last_observed_date,longest_missing_run_days
+16071,16071,0,1,0.617758695787443,1979-01-01,2022-12-31,0

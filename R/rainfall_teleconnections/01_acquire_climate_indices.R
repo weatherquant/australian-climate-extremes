@@ -452,10 +452,25 @@ parse_monthly_psl_csv <- function(file, index_id) {
     stop("Could not parse PSL monthly dates for: ", file, call. = FALSE)
   }
   
-  data.table(index_id = index_id,
-             date = as.Date(format(parsed_date, "%Y-%m-01")),
-             value = safe_numeric(x[[value_column]]))[is.finite(value) &
-                                                        !is.na(date)]
+  result <- data.table(index_id =
+                         index_id,
+                       
+                       date =
+                         as.Date(format(parsed_date, "%Y-%m-01")),
+                       
+                       value =
+                         safe_numeric(x[[value_column]]))
+  
+  
+  # NOAA/PSL products can use large negative numeric sentinels
+  # for unavailable observations. No physical or standardised index
+  # used here can legitimately be below -90.
+  
+  result[value <= -90, value := NA_real_]
+  
+  
+  result[is.finite(value) &
+           !is.na(date)]
 }
 
 parse_sam_cpc_ascii <- function(file) {
