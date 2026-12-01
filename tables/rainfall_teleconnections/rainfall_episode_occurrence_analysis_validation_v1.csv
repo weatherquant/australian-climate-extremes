@@ -1,0 +1,15 @@
+metric,value
+Occurrence panel input,data-derived/rainfall_teleconnections/rainfall_monthly_occurrence_panel_v1.parquet
+Panel rows,876
+Unique months,876
+First month,1950-01-01
+Last month,2022-12-01
+Total episodes,5630
+Primary family,negative_binomial
+Primary model,M3_nino34_dmi_lag0
+Primary model observations,876
+Primary Poisson dispersion,1.82158817907641
+Primary negative-binomial theta,7.79549771670349
+Blocked validation blocks,15
+Blocked validation months,876
+Rainfall exposure assumption inherited,TRUE

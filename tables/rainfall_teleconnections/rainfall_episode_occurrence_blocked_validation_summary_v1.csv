@@ -1,0 +1,2 @@
+blocks,test_months,observed_episodes,predicted_episodes,observed_to_predicted_ratio,mean_block_log_score,mean_block_rmse,mean_absolute_block_error,all_models_converged
+15,876,5630,5623.5666776107,1.0011439932623,-2.60313092162462,3.53490818939767,0.497229553020581,TRUE
