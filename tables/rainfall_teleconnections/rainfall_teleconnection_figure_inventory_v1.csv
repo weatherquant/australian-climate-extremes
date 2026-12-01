@@ -1,0 +1,9 @@
+figure,file_stem,manuscript_role
+1,figure_01_national_frequency_effects,Primary national teleconnection frequency result
+2,figure_02_frequency_vs_conditional_severity,Occurrence versus conditional severity
+3,figure_03_seasonal_occurrence_effects,Seasonal heterogeneity
+4,figure_04_state_occurrence_effects,Non-exclusive geographic pattern
+5,figure_05_mjo_phase_space_onset_surface,Continuous intraseasonal MJO phase-space result
+6,figure_06_mjo_phase_specific_onset_effects,Categorical MJO phase interpretation
+7,figure_07_enso_iod_lag_decay,Lag sensitivity
+8,figure_08_model_residual_diagnostics,Model diagnostics and supplementary validation
