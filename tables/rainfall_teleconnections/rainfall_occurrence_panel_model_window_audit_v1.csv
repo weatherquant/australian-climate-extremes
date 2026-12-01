@@ -1,0 +1,5 @@
+model_window,months,occurrence_eligible_months,severity_eligible_months,episodes_in_eligible_months
+historical_enso_iod,876,876,856,5630
+historical_soi_iod_sensitivity,876,872,852,5585
+modern_enso_iod_sam,528,528,512,3269
+modern_enso_iod_sam_mjo,528,528,512,3269

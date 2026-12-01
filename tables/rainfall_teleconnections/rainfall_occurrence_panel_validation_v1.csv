@@ -1,0 +1,15 @@
+metric,value
+Episode linkage input,data-derived/rainfall_teleconnections/rainfall_episodes_with_teleconnections_v1.parquet
+Source linked episodes,5630
+Primary episodes retained,5630
+Panel rows,876
+Unique months,876
+First month,1950-01-01
+Last month,2022-12-01
+Months with episodes,856
+Zero-event months,20
+Total reconstructed episodes,5630
+Maximum monthly episode count,25
+Mean monthly episode count,6.42694063926941
+Rainfall exposure assumed,TRUE
+Primary occurrence unit,National calendar month
