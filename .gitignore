@@ -4,6 +4,7 @@
 /data-raw/barra2/**
 /data-raw/climate_indices/**
 /data-raw/spatial/**
+/data-raw/rainfall_teleconnections/**
 
 # Large derived datasets
 /data-derived/**
