@@ -100,11 +100,3 @@ quarto::quarto_render(
 quarto::quarto_render(
   "analysis/rainfall_teleconnections/101_rainfall_teleconnections_manuscript.qmd"
 )
-=======
-######
-# Homogenisation
-quarto::quarto_render(
-  "analysis/temperature_homogenisation/99_temperature_homogenisation_overview.qmd"
-)
-
->>>>>>> temperature-homogenisation
