@@ -1,0 +1,1077 @@
+---
+title: "Australia's extreme rainfall and large-scale climate variability"
+subtitle: "ENSO, the Indian Ocean Dipole, the Southern Annular Mode and Madden-Julian Oscillation"
+author: "Jason West"
+date: last-modified
+lang: en
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+    fig-align: center
+    fig-cap-location: bottom
+    df-print: paged
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Executive summary {.unnumbered}
+
+Australia's extreme-rainfall record contains both long-term variation and substantial variability associated with recurring large-scale climate modes. These are different statistical components of the record. A wet or extreme season can be strongly influenced by ENSO, the Indian Ocean Dipole (IOD), the Southern Annular Mode (SAM) or the Madden-Julian Oscillation (MJO) without implying that the long-term distribution of extreme rainfall is unchanged. Conversely, an estimated long-term change does not imply that individual extreme seasons occur independently of natural climate variability.
+
+This reference document establishes a versioned statistical baseline for interpreting those climate-mode influences within the Australian extreme-rainfall episode catalogue developed in the rainfall-extremes project.
+
+The primary episode definition is fixed at the 97.5th-percentile rainfall threshold with 200-km spatial connectivity. The frozen source catalogue contains 5,835 spatial episodes during 1950–2025. Primary teleconnection inference uses 5,630 episodes beginning during 1950–2022. The modern multivariate analysis contains 3,269 episodes during 1979–2022.
+
+The principal findings are:
+
+1. **ENSO is strongly associated with episode frequency.** In the 1950–2022 national monthly model, a +1 standard-deviation (SD) change in Niño 3.4 is associated with a **10.4% reduction** in expected monthly extreme-rainfall episode frequency, conditional on calendar seasonality, linear time and DMI. Equivalently, a 1-SD shift toward La Niña-like conditions corresponds to approximately 11.6% higher expected episode frequency.
+
+2. **The IOD contributes additional frequency information.** A +1 SD DMI shift is associated with a **5.9% reduction** in expected monthly episode frequency, implying increased episode frequency toward negative-IOD-like conditions.
+
+3. **The combined additive climate-state contrast is substantial.** The fitted model predicts approximately **7.47 episodes per month** at Niño 3.4 = -1 SD and DMI = -1 SD, compared with **5.31 episodes per month** when both are +1 SD, a difference of about **41%**. This is an additive-model contrast, not an ENSO × IOD interaction estimate.
+
+4. **ENSO affects conditional episode scale as well as frequency.** More positive Niño 3.4 conditions are associated with shorter episodes, fewer affected stations, fewer simultaneous stations, smaller maximum area, lower maximum rainfall and lower maximum local-threshold ratio. The strongest pooled spatial effect is a **6.5% reduction in maximum episode area per +1 SD Niño 3.4**.
+
+5. **DMI primarily affects frequency and spatial extent rather than local rainfall intensity.** A +1 SD DMI shift is associated with fewer affected stations and approximately **4.4% smaller maximum episode area**, but no clearly resolved pooled effect on maximum rainfall or episode duration.
+
+6. **DMI effects differ formally by season.** The full 876-month interaction model rejects equal DMI slopes among DJF, MAM, JJA and SON (Wald p = **0.019**). The equivalent test for Niño 3.4 does not establish seasonal heterogeneity (p = **0.222**), despite numerical differences among seasonal estimates.
+
+7. **Geographic signatures differ.** La Niña-like conditions are most strongly associated with episode occurrence affecting eastern Australia, particularly NSW, QLD and VIC. Negative-IOD-like conditions have their clearest state-level associations in southern Australia, particularly TAS and VIC. These state memberships are non-exclusive.
+
+8. **SAM adds information during the modern period.** For 1979–2022, a +1 SD SAM shift is associated with approximately **8.1% higher monthly episode frequency**, conditional on Niño 3.4, DMI, calendar month and time. Adding SAM improves the matched model (likelihood-ratio χ² = 10.04, 1 df, p = **0.00153**).
+
+9. **The MJO modulates intraseasonal onset and spatial organisation.** The continuous RMM1/RMM2 model improves daily episode-onset fit substantially relative to the background climate-state model (ΔAIC ≈ -57). Positive RMM1 conditions are also associated with roughly **5–6% more stations affected and larger episode area** conditional on episode occurrence.
+
+10. **Teleconnections do not substitute for long-term trend analysis.** These results quantify recurrent climate variability superimposed on the historical rainfall record. They do not establish that independently estimated long-term changes are caused by, or disappear after accounting for, ENSO, IOD, SAM or MJO.
+
+A current limitation is explicit throughout this document: teleconnection inference is conditional on the validated rainfall episode catalogue, while monthly and daily rainfall-network exposure are presently treated as adequate rather than entered as explicit time-varying exposure terms.
+
+# Purpose and status of this reference document
+
+## Purpose
+
+This document provides a single, versioned reference for the statistical relationship between Australian spatial extreme-rainfall episodes and the major large-scale climate modes examined in this project.
+
+It is intended to support consistent interpretation by scientists, policy analysts, decision makers and technical communicators. It records what has been directly demonstrated, what is a supported interpretation, and what remains outside the scope of the analysis.
+
+The document addresses five questions:
+
+1. How strongly do ENSO, IOD and SAM alter the frequency of Australian extreme-rainfall episodes?
+2. Do these modes also alter the duration, spatial extent or intensity of an episode once it occurs?
+3. How do those relationships vary by season and geography?
+4. Does the MJO alter the daily timing and spatial organisation of episode onset?
+5. How should teleconnection variability be distinguished from long-term change?
+
+## Relationship to the frozen rainfall-extremes baseline
+
+The teleconnection analysis is an extension of the previously frozen extreme-rainfall analysis preserved at:
+
+```text
+v1.0-rainfall-extremes-report
+```
+
+The teleconnection work does not reconstruct rainfall extremes or redefine the validated rainfall episode catalogue. Instead, it attaches independently acquired climate indices to the frozen rainfall products and analyses climate-state associations with their occurrence and characteristics.
+
+The workflow therefore separates:
+
+```text
+Rainfall-extremes baseline
+    What are the spatial and temporal properties of Australian extremes?
+
+Teleconnection extension
+    How do recurring large-scale climate modes modulate those properties?
+```
+
+## What this document does not establish
+
+This analysis does not by itself establish:
+
+- causal attribution of an individual rainfall episode to a climate mode;
+- causal attribution of long-term rainfall change to teleconnections;
+- that ENSO and IOD represent statistically independent physical mechanisms;
+- that all Australian flood risk is represented by the P97.5 / 200-km episode definition;
+- deterministic prediction of a specific flood or rainfall event;
+- explicit time-varying monthly or daily rainfall-network exposure.
+
+# The extreme-rainfall baseline
+
+## Episode definition
+
+The validated rainfall analysis identifies spatially connected extreme-rainfall episodes from station rainfall exceeding the local 97.5th-percentile threshold, using a 200-km spatial connectivity rule.
+
+An episode may:
+
+- last one or several days;
+- affect multiple spatial clusters over its lifetime;
+- affect multiple states;
+- vary substantially in spatial area and station participation;
+- contain local rainfall maxima well above the local extreme threshold.
+
+The episode-level product preserves quantities including:
+
+- start and end date;
+- duration;
+- unique stations affected;
+- maximum simultaneous stations;
+- maximum cluster area;
+- maximum rainfall;
+- maximum ratio to the local P97.5 threshold;
+- first and last centroids;
+- states ever affected;
+- rainfall-network coverage metadata.
+
+## Frozen analysis populations
+
+The source catalogue contains:
+
+| Analysis quantity | Value |
+|---|---:|
+| Source episode rows, 1950–2025 | 5,835 |
+| Primary episodes, 1950–2022 | 5,630 |
+| Modern episodes, 1979–2022 | 3,269 |
+| Monthly observations, 1950–2022 | 876 |
+| Daily observations, 1979–2022 | 16,071 |
+| Days with one or more modern episode starts | 2,719 |
+| Maximum modern episode starts on one day | 5 |
+
+Of the 5,630 primary episodes, 82.3% last one day and 17.7% are multi-day episodes.
+
+# Climate modes and timescales
+
+Australian extreme rainfall reflects variability across several overlapping timescales.
+
+```text
+Long-term change
+      +
+ENSO / IOD / SAM
+monthly-to-seasonal background climate state
+      +
+MJO
+intraseasonal organisation and timing
+      +
+weather-scale processes
+individual event development
+```
+
+These components should not be treated as interchangeable.
+
+## ENSO
+
+The primary oceanic ENSO representation is the Niño 3.4 SST anomaly. SOI is retained as an atmospheric ENSO sensitivity analysis rather than routinely entering the same model with Niño 3.4.
+
+Niño 3.4 is strongly persistent across adjacent months. Consequently, lag-0 through lag-3 models are fitted separately rather than entering correlated lags simultaneously.
+
+## Indian Ocean Dipole
+
+The IOD is represented by the Dipole Mode Index (DMI). ENSO and DMI are not independent in all seasons. Their correlation is strongest in SON, so joint coefficients should be interpreted as conditional statistical associations.
+
+## Southern Annular Mode
+
+SAM is represented by the Antarctic Oscillation/SAM index. Because the validated monthly source begins in 1979, SAM is analysed in a separate modern-period model rather than truncating the primary 1950–2022 ENSO/IOD analysis.
+
+## Madden-Julian Oscillation
+
+The MJO is represented by daily RMM1, RMM2, phase and amplitude. Its primary representation is continuous RMM phase space rather than a simple active/inactive indicator or an ordered phase number.
+
+The MJO question is fundamentally daily:
+
+> Does intraseasonal MJO position alter the probability and spatial organisation of an extreme-rainfall episode beginning on a particular day?
+
+# Climate-index provenance and standardisation
+
+The teleconnection archive includes:
+
+| Driver | Primary quantity | Native resolution | Main analysis role |
+|---|---|---|---|
+| ENSO | Niño 3.4 | monthly | primary ENSO predictor |
+| ENSO sensitivity | SOI | monthly | alternative atmospheric ENSO representation |
+| IOD | DMI | monthly | Indian Ocean predictor |
+| SAM | AAO/SAM | monthly | modern-period circulation predictor |
+| MJO | RMM1/RMM2 | daily | intraseasonal onset predictor |
+
+Monthly indices retain both their source-native values and transformations standardised to the 1981–2010 baseline.
+
+The validated primary windows are:
+
+```text
+1950–2022
+    Niño 3.4 + DMI
+
+1950–2022 sensitivity
+    SOI + DMI
+
+1979–2022
+    Niño 3.4 + DMI + SAM
+
+1979–2022 daily/event
+    Niño 3.4 + DMI + SAM + MJO
+```
+
+No missing climate-index values are imputed in the primary analyses.
+
+# Statistical design
+
+## Frequency and conditional severity are different estimands
+
+A central distinction is maintained throughout the analysis.
+
+Occurrence and frequency models estimate the expected number of extreme-rainfall episodes beginning in time period $t$, conditional on the climate state:
+
+$$
+E\left(N_t \mid \mathbf{X}_t\right),
+$$ {#eq-expected-frequency}
+
+where $N_t$ is the number of rainfall episodes beginning in time period $t$, and $\mathbf{X}_t$ contains the relevant climate indices and adjustment variables.
+
+Conditional-severity models instead estimate an episode characteristic, given that an episode has occurred:
+
+$$
+E\left(Y_i \mid \mathbf{X}_i,\ \text{episode } i \text{ occurred}\right),
+$$ {#eq-expected-severity}
+
+where $Y_i$ is an episode characteristic such as duration, spatial area, number of stations affected, maximum rainfall, or maximum local-threshold ratio.
+
+These are different statistical questions. A climate mode may therefore be associated with:
+
+- how often episodes occur;
+- how large or intense episodes become once they occur;
+- both frequency and conditional severity; or
+- neither outcome.
+
+## Monthly occurrence models
+
+### Monthly occurrence models
+
+Monthly episode counts are overdispersed relative to a Poisson model. Negative-binomial models are therefore used as the primary occurrence family.
+
+Let $N_t$ denote the number of spatial extreme-rainfall episodes beginning in month $t$. The primary 1950–2022 model assumes:
+
+$$
+N_t
+\sim
+\operatorname{NB}\left(\mu_t,\theta\right),
+$$ {#eq-monthly-count-distribution}
+
+where $\mu_t$ is the expected monthly episode count and $\theta$ is the negative-binomial dispersion parameter.
+
+The expected count is modelled using a log link:
+
+$$
+\log(\mu_t)
+=
+\alpha
++
+M_t
++
+\beta_{\mathrm{time}} t
++
+\beta_{\mathrm{ENSO}} N_t^{*}
++
+\beta_{\mathrm{IOD}} D_t^{*}.
+$$ {#eq-monthly-count-model}
+
+Here, $M_t$ represents calendar-month seasonality, $N_t^{*}$ is the standardised Niño 3.4 index, $D_t^{*}$ is the standardised Dipole Mode Index, and $\beta_{\mathrm{time}}$ represents the fitted long-term time component.
+
+Because the model uses a log link, the climate-index coefficients have a multiplicative interpretation:
+
+$$
+\operatorname{IRR}_j
+=
+\exp(\beta_j),
+$$ {#eq-incidence-rate-ratio}
+
+and the corresponding percentage change in expected episode frequency is:
+
+$$
+\%\Delta_j
+=
+100
+\left[
+\exp(\beta_j)-1
+\right].
+$$ {#eq-percent-change}
+
+For example, an incidence-rate ratio of 0.896 corresponds to a 10.4% reduction in expected monthly episode frequency for a +1 standard-deviation change in the relevant index, conditional on the other terms in the model.
+
+## Conditional severity models
+
+The six validated responses are:
+
+- episode duration;
+- unique stations affected;
+- maximum simultaneous stations;
+- maximum episode area;
+- maximum rainfall;
+- maximum local-threshold ratio.
+
+Duration and positive continuous quantities use Gamma-log models. Station-count quantities use negative-binomial models. Standard errors are clustered by episode-start month because multiple episodes can begin under the same monthly teleconnection exposure.
+
+## Seasonal and geographic models
+
+Seasonal frequency is assessed both through separate seasonal models and a formal full-series interaction model. The full interaction model retains all 876 consecutive months and formally tests equality of ENSO and DMI slopes among DJF, MAM, JJA and SON.
+
+Geographic analyses use non-exclusive `states_ever_affected` memberships. A multi-state episode contributes to every affected state. State effects therefore describe the frequency of episodes affecting each state, not mutually exclusive regional totals.
+
+### Daily MJO onset model
+
+The daily MJO analysis covers all 16,071 dates from 1 January 1979 to 31 December 2022. Days on which no extreme-rainfall episode began remain explicitly in the analysis, allowing the model to estimate variation in daily episode-onset frequency rather than severity conditional on occurrence.
+
+Let $N_d$ denote the number of spatial extreme-rainfall episodes beginning on day $d$. The primary model assumes:
+
+$$
+N_d
+\sim
+\operatorname{NB}\left(\lambda_d,\theta\right),
+$$ {#eq-daily-onset-distribution}
+
+where $\lambda_d$ is the expected number of episode onsets on day $d$ and $\theta$ is the negative-binomial dispersion parameter.
+
+The expected daily onset rate is modelled using a log link:
+
+$$
+\begin{aligned}
+\log(\lambda_d)
+={}&
+\alpha
++
+f_{\mathrm{annual}}(d)
++
+\beta_{\mathrm{time}} t_d \\
+&+
+\beta_{\mathrm{ENSO}} N_d^{*}
++
+\beta_{\mathrm{IOD}} D_d^{*}
++
+\beta_{\mathrm{SAM}} S_d^{*} \\
+&+
+\beta_1 RMM1_d
++
+\beta_2 RMM2_d .
+\end{aligned}
+$$ {#eq-daily-mjo-model}
+
+Here:
+
+- $f_{\mathrm{annual}}(d)$ represents the annual seasonal cycle using Fourier terms;
+- $t_d$ represents long-term time;
+- $N_d^{*}$ is the standardised Niño 3.4 state applying on day $d$;
+- $D_d^{*}$ is the standardised Dipole Mode Index;
+- $S_d^{*}$ is the standardised Southern Annular Mode index; and
+- $RMM1_d$ and $RMM2_d$ locate the Madden-Julian Oscillation within its continuous two-dimensional phase space.
+
+RMM1 and RMM2 are interpreted jointly rather than as independent physical climate drivers. Together, the two coordinates describe the location of the MJO within its propagation cycle.
+
+The primary continuous-RMM model is compared with four prespecified alternatives:
+
+1. a background model containing annual seasonality, time, Niño 3.4, DMI and SAM but no MJO term;
+2. an active-versus-inactive MJO model;
+3. a categorical model distinguishing the eight active MJO phases from inactive conditions; and
+4. a model using seven-day antecedent mean RMM1 and RMM2 conditions.
+
+This design distinguishes the question of whether the MJO is simply active from the more informative question of where the MJO is located within its phase-space trajectory.
+
+# National episode-frequency associations
+
+![](../../figures/rainfall_teleconnections/figure_01_national_frequency_effects.png){#fig-frequency width=95%}
+
+@fig-frequency summarises the principal monthly frequency estimates.
+
+## ENSO
+
+For 1950–2022, a +1 SD Niño 3.4 shift is associated with:
+
+```text
+IRR             0.896
+95% CI          0.860–0.933
+Change         −10.4%
+p             1.2 × 10^-7
+```
+
+The inverse interpretation is useful: a 1-SD shift toward La Niña-like conditions corresponds to approximately 11.6% higher expected monthly episode frequency.
+
+## IOD
+
+For DMI:
+
+```text
+IRR             0.941
+95% CI          0.906–0.976
+Change          −5.9%
+p               0.00135
+```
+
+Negative-IOD-like conditions are therefore associated with greater episode frequency after accounting for Niño 3.4, calendar month and linear time.
+
+## Combined additive contrast
+
+At:
+
+```text
+Niño 3.4 = −1 SD
+DMI      = −1 SD
+```
+
+the fitted expected frequency is approximately:
+
+```text
+7.47 episodes/month
+```
+
+At:
+
+```text
+Niño 3.4 = +1 SD
+DMI      = +1 SD
+```
+
+it is approximately:
+
+```text
+5.31 episodes/month
+```
+
+The fitted difference is about 41%.
+
+This should not be described as evidence of an ENSO × IOD interaction. It is the combined result of two additive covariate effects.
+
+# Frequency and conditional severity
+
+![](../../figures/rainfall_teleconnections/figure_02_frequency_vs_conditional_severity.png){#fig-frequency-severity width=95%}
+
+@fig-frequency-severity separates the effect on episode frequency from effects on episode characteristics once an episode occurs.
+
+## Niño 3.4
+
+Per +1 SD Niño 3.4, the pooled conditional models estimate approximately:
+
+| Episode response | Change |
+|---|---:|
+| Duration | −2.2% |
+| Unique stations affected | −5.8% |
+| Maximum simultaneous stations | −5.1% |
+| Maximum episode area | −6.5% |
+| Maximum rainfall | −4.6% |
+| Maximum threshold ratio | −1.8% |
+
+All six estimates are resolved at p < 0.01 in the pooled lag-0 model.
+
+The reverse interpretation is that La Niña-like episodes tend to be somewhat longer, affect more stations, cover larger areas and produce larger local rainfall maxima.
+
+## DMI
+
+Per +1 SD DMI:
+
+| Episode response | Change | Interpretation |
+|---|---:|---|
+| Duration | −0.6% | not clearly resolved |
+| Unique stations | −3.8% | resolved |
+| Maximum simultaneous stations | −3.3% | resolved |
+| Maximum area | −4.4% | resolved |
+| Maximum rainfall | +1.6% | not clearly resolved |
+| Maximum threshold ratio | −0.3% | not clearly resolved |
+
+The pooled DMI association therefore appears primarily spatial rather than a clear signal in local rainfall maxima or episode duration.
+
+# Seasonal structure
+
+![](../../figures/rainfall_teleconnections/figure_03_seasonal_occurrence_effects.png){#fig-seasonal width=95%}
+
+@fig-seasonal shows season-specific slopes from the full 876-month interaction model.
+
+## ENSO
+
+The season-specific Niño 3.4 estimates are approximately:
+
+```text
+DJF    −7.5%
+MAM   −13.1%
+JJA    −3.7%  uncertain
+SON   −14.8%
+```
+
+However, the formal test of equal ENSO slopes among seasons gives:
+
+```text
+Wald χ² = 4.39
+3 df
+p = 0.222
+```
+
+Therefore the numerical seasonal pattern should not be described as statistically established ENSO heterogeneity.
+
+## IOD
+
+DMI estimates are approximately:
+
+```text
+DJF    +6.1%  uncertain
+MAM    −6.3%  uncertain
+JJA    −8.3%
+SON    −8.8%
+```
+
+The formal heterogeneity test gives:
+
+```text
+Wald χ² = 9.89
+3 df
+p = 0.019
+```
+
+DMI therefore has a statistically supported season-dependent association with Australian episode frequency.
+
+## Seasonal conditional severity and multiplicity
+
+Forty-eight season-specific severity tests were evaluated. No result survives one global 5% Benjamini-Hochberg correction across all 48 tests.
+
+Within-response FDR correction retains two strongest seasonal results:
+
+- DJF maximum episode area versus Niño 3.4: approximately **−8.3% per +1 SD**, adjusted p = 0.022;
+- SON maximum rainfall versus Niño 3.4: approximately **−6.5% per +1 SD**, adjusted p = 0.015.
+
+The broader seasonal-severity patterns are therefore interpreted as secondary evidence rather than a set of individually definitive associations.
+
+# Geographic signatures
+
+![](../../figures/rainfall_teleconnections/figure_04_state_occurrence_effects.png){#fig-states width=95%}
+
+> **Important:** State memberships are non-exclusive. An episode affecting multiple states contributes to every state affected. The coefficients in @fig-states therefore describe episode incidence affecting each state, not mutually exclusive regional counts.
+
+## ENSO
+
+A +1 SD Niño 3.4 shift is associated with approximately:
+
+```text
+NSW    −13.6%
+QLD    −13.6%
+VIC    −11.4%
+TAS     −8.9% uncertain
+WA      −8.0% borderline
+SA      −6.6% uncertain
+```
+
+The strongest ENSO frequency associations are therefore found for episodes affecting eastern Australia.
+
+## IOD
+
+A +1 SD DMI shift is associated with:
+
+```text
+TAS    −14.1%
+VIC     −8.6%
+SA      −6.9% borderline
+WA      −6.9% borderline
+NSW     −3.8% uncertain
+QLD     −0.6% uncertain
+```
+
+The strongest DMI associations are concentrated in southern Australia, particularly Tasmania and Victoria.
+
+# SAM in the modern period
+
+SAM is evaluated on the common 1979–2022 sample so that models with and without SAM are directly comparable.
+
+The model including SAM estimates:
+
+```text
+SAM +1 SD       +8.1% episode frequency
+95% CI          +2.7% to +13.9%
+p                0.0032
+```
+
+The nested likelihood-ratio comparison gives:
+
+```text
+χ² = 10.04
+1 df
+p = 0.00153
+```
+
+Niño 3.4 and DMI estimates remain reasonably stable after SAM is added. SAM therefore contributes additional information rather than simply replacing the ENSO or IOD associations.
+
+# MJO and daily episode onset
+
+## Continuous phase-space representation
+
+![](../../figures/rainfall_teleconnections/figure_05_mjo_phase_space_onset_surface.png){#fig-mjo-surface width=90%}
+
+The continuous RMM1/RMM2 model has:
+
+```text
+AIC background model        17,391.3
+AIC RMM1/RMM2 model         17,334.5
+ΔAIC                           −56.8
+```
+
+The primary coefficients are:
+
+```text
+RMM1 +1 unit       +13.6% expected daily episode starts
+RMM2 +1 unit        +7.6%
+```
+
+RMM1 and RMM2 should not be interpreted as two independent physical climate drivers. They jointly define the location of the MJO in two-dimensional phase space. @fig-mjo-surface therefore provides the more appropriate visual interpretation.
+
+## Active versus inactive MJO
+
+Pooling all active conditions gives an estimated:
+
+```text
+−7.7% relative onset rate
+p = 0.070
+```
+
+This pooled active/inactive result is much less informative than phase-space position because active phases have opposing associations.
+
+## Phase-specific interpretation
+
+![](../../figures/rainfall_teleconnections/figure_06_mjo_phase_specific_onset_effects.png){#fig-mjo-phase width=95%}
+
+Relative to inactive MJO, the strongest negative phase associations are:
+
+```text
+Phase 1    −24.3%
+Phase 2    −28.9%
+Phase 8    −18.6%
+```
+
+Phases 4–6 have positive point estimates but are not precisely resolved individually.
+
+The evidence therefore supports the statement:
+
+> The daily onset rate of Australian spatial extreme-rainfall episodes depends on where the MJO lies in its propagation cycle. A single active/inactive classification obscures that structure.
+
+# MJO and conditional spatial severity
+
+After controlling for calendar month, time, Niño 3.4, DMI and SAM, +1 RMM1 unit at episode onset is associated with:
+
+| Response | Change | Global FDR result |
+|---|---:|---|
+| Unique stations affected | +5.5% | retained |
+| Maximum simultaneous stations | +5.4% | retained |
+| Maximum episode area | +6.3% | retained |
+| Duration | +0.8% | not resolved |
+| Maximum rainfall | +1.3% | not resolved |
+| Maximum threshold ratio | +1.3% | not resolved |
+
+RMM2 does not show a clearly resolved conditional-severity association.
+
+The MJO signal is therefore strongest in **onset timing and spatial organisation**, rather than a clear increase in local rainfall maxima.
+
+# Antecedent climate state and lag behaviour
+
+![](../../figures/rainfall_teleconnections/figure_07_enso_iod_lag_decay.png){#fig-lags width=95%}
+
+## ENSO and IOD monthly lags
+
+Niño 3.4 remains associated with episode frequency through lag 3:
+
+```text
+lag 0    −10.4%
+lag 1     −9.3%
+lag 2     −7.7%
+lag 3     −6.9%
+```
+
+DMI weakens more rapidly:
+
+```text
+lag 0     −5.9%
+lag 1     −6.7%
+lag 2     −4.9%
+lag 3     −2.5%, not clearly resolved
+```
+
+These are separate sensitivity models. Correlated monthly lags are deliberately not fitted simultaneously.
+
+## Antecedent MJO
+
+The mean RMM1 position over the seven days before episode onset is associated with approximately **14.2% higher daily onset rate per +1 unit**, whereas antecedent RMM2 is not clearly resolved.
+
+The antecedent RMM model improves strongly over the background-only climate-state model, although the contemporaneous RMM1/RMM2 model remains the better fit.
+
+# Robustness and validation
+
+![](../../figures/rainfall_teleconnections/figure_08_model_residual_diagnostics.png){#fig-validation width=95%}
+
+## Overdispersion
+
+Monthly episode counts are materially overdispersed under a Poisson model. The primary negative-binomial model reduces the Pearson dispersion to approximately one, supporting the chosen count family.
+
+## Blocked temporal validation
+
+The primary monthly model is validated by holding out contiguous multi-year time blocks rather than randomly withholding individual months.
+
+Across the blocked validation:
+
+```text
+Observed primary episodes      5,630
+Predicted episodes             5,623.6
+Observed/predicted ratio       1.001
+All models converged           TRUE
+```
+
+For the daily MJO model:
+
+```text
+Observed episode starts        3,269
+Predicted episode starts       3,253.1
+Observed/predicted ratio       1.005
+All models converged           TRUE
+```
+
+## Residual temporal dependence
+
+The full monthly seasonal-interaction model has residual autocorrelations approximately:
+
+```text
+lag 1      0.064
+lag 2      0.070
+lag 3      0.031
+lag 6     −0.031
+lag 12     0.028
+```
+
+The daily MJO model retains a modest lag-1 value:
+
+```text
+lag 1      0.133
+lag 2      0.061
+lag 3      0.020
+lag 7      0.007
+lag 14     0.012
+lag 30     0.006
+```
+
+Short-range daily dependence remains a limitation, but it decays rapidly and the blocked temporal validation shows good aggregate calibration.
+
+## Niño 3.4 versus SOI
+
+On the identical 872-month sample:
+
+```text
+Niño 3.4 +1 SD      −10.3%
+SOI +1 SD           +19.5%
+```
+
+The directions are physically consistent because positive Niño 3.4 represents warmer central/eastern tropical Pacific conditions whereas positive SOI broadly represents La Niña-like atmospheric conditions.
+
+DMI remains negative under both ENSO representations.
+
+## Multi-day sensitivity
+
+Of the full 5,630 episodes:
+
+```text
+One-day episodes     4,632
+Multi-day episodes     998
+Multi-day fraction    17.7%
+```
+
+A +1 SD Niño 3.4 shift is associated with approximately **9.8% lower odds of a multi-day episode** (p = 0.016). DMI does not show a clearly resolved multi-day association.
+
+# What the evidence establishes
+
+## Directly established by this analysis
+
+The analysis directly establishes that, within the validated rainfall episode catalogue:
+
+- monthly episode frequency varies systematically with Niño 3.4 and DMI;
+- those associations persist after controlling for calendar seasonality and linear time;
+- the negative-binomial family is preferable to Poisson for monthly episode counts;
+- La Niña-like conditions are associated with larger conditional spatial episode scales and somewhat greater rainfall maxima;
+- DMI has formally supported seasonal heterogeneity in its frequency association;
+- state-level ENSO and IOD associations have different non-exclusive geographic signatures;
+- SAM adds statistically detectable information during 1979–2022;
+- daily episode onset varies with MJO phase-space position;
+- MJO position also affects episode spatial participation and area;
+- the principal results are robust to alternative ENSO representation, lag checks, blocked temporal validation and multiple-testing audits.
+
+## Strongly supported interpretation
+
+The evidence strongly supports the interpretation that:
+
+- La Niña-like conditions favour a more active Australian spatial extreme-rainfall regime, with both greater episode frequency and greater episode spatial extent;
+- negative-IOD-like conditions favour increased episode occurrence, particularly in winter/spring and southern Australia;
+- positive SAM adds a modern-period background state associated with greater episode frequency;
+- the MJO primarily modulates intraseasonal episode timing and spatial organisation;
+- teleconnection modes affect different dimensions of the extreme-rainfall process and should not be treated as interchangeable predictors.
+
+## Not established by this analysis
+
+The analysis does not establish that:
+
+- an individual rainfall episode was caused by one climate mode;
+- ENSO, IOD, SAM and MJO are independent physical influences;
+- teleconnections explain all spatial rainfall variability;
+- teleconnections explain the independently estimated long-term rainfall changes in the baseline project;
+- monthly or daily network exposure is exactly constant;
+- state-level coefficients represent mutually exclusive regional event rates;
+- phase-specific MJO associations represent deterministic event prediction.
+
+# Policy and decision interpretation
+
+## Does La Niña increase Australian extreme rainfall?
+
+Within this spatial episode definition, La Niña-like conditions are associated with both **more frequent** episodes and, conditional on occurrence, **more spatially extensive** episodes. The effect is probabilistic, not deterministic.
+
+## Does El Niño eliminate extreme rainfall?
+
+No. Extreme-rainfall episodes occur under El Niño-like conditions as well. The statistical result is a shift in expected frequency and some episode characteristics, not the presence or absence of all extremes.
+
+## What does a negative IOD do?
+
+Negative-IOD-like conditions are associated with higher episode frequency, particularly in JJA and SON, and with stronger occurrence associations in southern Australia. The pooled DMI relationship is stronger for spatial extent and occurrence than for maximum local rainfall.
+
+## Does SAM matter?
+
+Yes, in the post-1979 record examined here. A +1 SD SAM shift is associated with approximately 8% higher monthly episode frequency after accounting for ENSO, IOD, seasonality and time.
+
+## Why does MJO phase matter?
+
+The MJO propagates through different positions in a two-dimensional phase space. Different positions correspond to different large-scale tropical convection and circulation patterns. Pooling all active phases together therefore hides opposing onset associations visible in the continuous RMM coordinates and phase-specific estimates.
+
+## What does the 41% ENSO/IOD contrast mean?
+
+It is the difference between two fitted additive scenarios:
+
+```text
+Niño 3.4 = −1 SD, DMI = −1 SD
+versus
+Niño 3.4 = +1 SD, DMI = +1 SD
+```
+
+It does not mean that every La Niña/negative-IOD month has 41% more episodes, nor does it establish an interaction between ENSO and IOD.
+
+## Can these models predict an individual flood?
+
+No. The models quantify statistical changes in the rate and characteristics of spatial extreme-rainfall episodes. Individual flood outcomes also depend on local rainfall placement, catchment condition, antecedent soil moisture, river routing, infrastructure and many other factors.
+
+## Do teleconnections explain long-term rainfall trends?
+
+Not by themselves. Teleconnections explain recurrent monthly, seasonal and intraseasonal variability. Long-term change remains a distinct statistical component that must be estimated separately.
+
+## Teleconnections and long-term change
+
+This distinction is central to interpreting the historical extreme-rainfall record. Variability associated with large-scale climate modes and long-term change operate on different timescales and represent different components of the statistical record.
+
+A useful conceptual decomposition is:
+
+$$
+Y_t
+=
+L_t
++
+C_t
++
+\varepsilon_t.
+$$ {#eq-timescale-decomposition}
+
+Here:
+
+- $Y_t$ represents an observed property of extreme rainfall at time $t$, such as episode frequency, spatial extent or intensity;
+- $L_t$ represents the longer-term component of change in that property;
+- $C_t$ represents structured climate variability associated with modes such as ENSO, the Indian Ocean Dipole, the Southern Annular Mode and the Madden-Julian Oscillation; and
+- $\varepsilon_t$ represents remaining weather-scale variability, observational variability and statistical variation not represented by the other terms.
+
+Equation @eq-timescale-decomposition is a conceptual representation rather than a claim that these components are always strictly additive or statistically independent. In particular, the climate modes can be correlated with one another, their effects can vary by season, and their relationships with extreme rainfall can be nonlinear or state dependent.
+
+Explaining an individual wet season or cluster of extremes through a strong La Niña, negative IOD, positive SAM or favourable MJO state does **not** imply that the long-term component $L_t$ is zero.
+
+Conversely, evidence of long-term change in extreme rainfall does **not** imply that the climate-variability component $C_t$ is unimportant. Teleconnections can remain major determinants of year-to-year and season-to-season variability even when the underlying statistical properties of the rainfall record are changing over longer periods.
+
+The appropriate statistical approach is therefore to estimate teleconnection variability **alongside**, rather than **instead of**, long-term change.
+
+This distinction also changes how individual years should be interpreted. A particularly extreme year may be strongly favoured by the prevailing climate state while occurring within a longer-term distribution that is itself changing. The short-term explanation and the long-term trend are not competing explanations; they address different components of the record.
+
+# Limitations
+
+## Catalogue-conditional inference
+
+The current occurrence models assume that the validated episode catalogue has sufficiently stable monthly and daily observation exposure for the fitted periods. A dedicated monthly/daily network-exposure term is not currently included.
+
+The inference should therefore be described as:
+
+> conditional on the validated extreme-rainfall episode catalogue and its established coverage controls.
+
+Before a final methodological publication, a formal exposure audit should either derive monthly/daily rainfall-network exposure or demonstrate that remaining exposure variation cannot materially explain the reported teleconnection associations.
+
+## Observational association
+
+The regression coefficients describe statistical associations. They are not experiments and should not be interpreted as simple causal effects.
+
+## Correlated climate modes
+
+ENSO and IOD are correlated in some seasons, especially SON. Joint coefficients are conditional effects within the fitted model and do not establish physically independent mechanisms.
+
+## Unequal record lengths
+
+The primary ENSO/IOD analysis covers 1950–2022. SAM and MJO analyses begin in 1979. Apparent differences among drivers should not be interpreted without accounting for those different samples.
+
+## Multiple testing
+
+Seasonal and conditional-severity analyses generate multiple related hypotheses. False-discovery-rate results are therefore reported, and isolated nominal p-values are not elevated above broader coherent patterns.
+
+## Non-exclusive geography
+
+State-level analyses use non-exclusive episode membership. They describe episode incidence affecting each state and cannot be summed into a national total.
+
+## Remaining daily dependence
+
+The MJO model retains modest lag-1 residual autocorrelation. It decays quickly and blocked validation is well calibrated, but short-range dependence should be retained as a methodological caveat.
+
+# Reproducibility and versioned baseline
+
+## Baseline products
+
+The rainfall-extremes baseline is preserved at:
+
+```text
+v1.0-rainfall-extremes-report
+```
+
+The teleconnection extension is implemented in:
+
+```text
+R/rainfall_teleconnections/
+```
+
+with the workflow:
+
+```text
+01  acquire climate indices
+02  validate and standardise climate indices
+03  link climate indices to frozen rainfall episodes
+04  build complete monthly occurrence panel
+05  fit monthly episode-frequency models
+06  fit conditional-severity models
+07  analyse seasonal and geographic structure
+08  interactions and sensitivity analyses
+09  daily MJO onset and severity analysis
+10  publication figures
+99  integrated technical synthesis
+100 this reference document
+```
+
+## Analytical state represented here
+
+The principal frozen dimensions are:
+
+```text
+Extreme threshold                station P97.5
+Spatial connectivity             200 km
+Primary teleconnection period    1950–2022
+Modern period                    1979–2022
+Primary ENSO index               Niño 3.4
+ENSO sensitivity                 SOI
+IOD index                        DMI
+SAM index                        AAO/SAM
+MJO representation               RMM1/RMM2
+Standardisation baseline         1981–2010
+Monthly lag sensitivity          0–3 months, fitted separately
+```
+
+Material future changes should be versioned explicitly rather than silently replacing this baseline.
+
+# Reference effect summary
+
+| Driver / result | Reference estimate |
+|---|---:|
+| Niño 3.4 monthly episode frequency, +1 SD | −10.4% |
+| DMI monthly episode frequency, +1 SD | −5.9% |
+| SAM monthly episode frequency, +1 SD, 1979–2022 | +8.1% |
+| Niño 3.4 maximum episode area, +1 SD | −6.5% |
+| Niño 3.4 maximum rainfall, +1 SD | −4.6% |
+| DMI maximum episode area, +1 SD | −4.4% |
+| RMM1 daily episode-start rate, +1 unit | +13.6% |
+| RMM2 daily episode-start rate, +1 unit | +7.6% |
+| RMM1 unique stations per episode, +1 unit | +5.5% |
+| RMM1 maximum episode area, +1 unit | +6.3% |
+| Multi-day odds, Niño 3.4 +1 SD | −9.8% |
+| Combined Niño 3.4/DMI -1 SD/-1 SD versus +1 SD/+1 SD monthly frequency | ≈ +41% |
+
+These estimates summarise model associations and should always be interpreted with their fitted periods, model covariates and uncertainty intervals.
+
+# Glossary
+
+**POT**  
+Peaks over threshold. An extreme-value framework focused on observations exceeding a defined threshold.
+
+**P97.5**  
+The local 97.5th-percentile rainfall threshold used to identify extreme station rainfall in this episode analysis.
+
+**Spatial cluster**  
+A set of spatially connected extreme-rainfall observations satisfying the project connectivity rule on a given day.
+
+**Episode**  
+A temporally linked sequence of spatial extreme-rainfall clusters constructed under the frozen rainfall-extremes workflow.
+
+**Teleconnection**  
+A statistically and physically linked climate-variability pattern connecting large-scale ocean-atmosphere conditions with climate behaviour in distant regions.
+
+**ENSO**  
+El Niño-Southern Oscillation.
+
+**Niño 3.4**  
+A central/eastern equatorial Pacific sea-surface-temperature index used here as the primary oceanic ENSO representation.
+
+**SOI**  
+Southern Oscillation Index, used here as an atmospheric ENSO sensitivity representation.
+
+**IOD / DMI**  
+Indian Ocean Dipole / Dipole Mode Index.
+
+**SAM**  
+Southern Annular Mode.
+
+**MJO**  
+Madden-Julian Oscillation, an intraseasonal tropical convective and circulation mode.
+
+**RMM1 / RMM2**  
+Two coordinates used jointly to represent MJO position in phase space.
+
+**Episode frequency**  
+The expected number of spatial extreme-rainfall episodes beginning in a specified time interval.
+
+**Conditional severity**  
+The expected characteristics of an episode given that an episode occurred.
+
+**Incidence-rate ratio**  
+For a log-link count model, the multiplicative change in expected rate associated with one unit of a predictor. An IRR of 0.90 corresponds to a 10% lower expected rate.
+
+**Negative-binomial model**  
+A count model allowing variance to exceed the mean, used here because monthly and daily episode counts are overdispersed relative to Poisson assumptions.
+
+**Blocked temporal validation**  
+Out-of-sample evaluation in which contiguous periods are held out together, preserving temporal dependence more realistically than random row-wise validation.
+
+# Conclusion
+
+Australian extreme rainfall varies across several distinct climate timescales.
+
+ENSO and the IOD influence the monthly-to-seasonal background probability that spatial extreme-rainfall episodes occur. ENSO also influences how spatially extensive and intense those episodes become once they occur. The IOD has a particularly clear season-dependent frequency relationship and a southern Australian geographic signature. SAM provides additional modern-period information. The MJO operates at a shorter timescale, modifying the daily timing and spatial organisation of episode onset.
+
+These modes are complementary rather than interchangeable. The statistical state of the historical record is best represented by separating:
+
+```text
+long-term change
++
+monthly-to-seasonal climate-mode variability
++
+intraseasonal organisation
++
+weather-scale variability
+```
+
+The key reference conclusion is therefore:
+
+> **Large-scale climate modes explain substantial variability in when and how Australian extreme-rainfall episodes occur, but they operate on different timescales and affect different dimensions of the extreme-rainfall process. Teleconnection variability should be modelled alongside, rather than substituted for, the assessment of long-term change.**
+
+This document records that evidentiary baseline for subsequent policy, scientific and publication use.

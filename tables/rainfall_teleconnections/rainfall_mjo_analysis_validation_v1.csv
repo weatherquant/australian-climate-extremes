@@ -1,0 +1,16 @@
+metric,value
+Episode linkage input,data-derived/rainfall_teleconnections/rainfall_episodes_with_teleconnections_v1.parquet
+Daily MJO input,data-derived/rainfall_teleconnections/mjo_rmm_daily_validated_v1.parquet
+Monthly background-state input,data-derived/rainfall_teleconnections/rainfall_monthly_occurrence_panel_v1.parquet
+Daily rows,16071
+First date,1979-01-01
+Last date,2022-12-31
+Modern episode starts,3269
+Days with episode onsets,2719
+Maximum episode starts on one day,5
+Primary onset model,D1_rmm_coordinates
+Primary negative-binomial theta,1.22986559671738
+Maximum absolute primary residual ACF,0.132574529988517
+Conditional severity responses,6
+Blocked validation blocks,9
+Rainfall exposure interpretation,Catalogue-conditional; daily rainfall-network exposure assumed adequate

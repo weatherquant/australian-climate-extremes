@@ -1,0 +1,5 @@
+season,months,months_with_episodes,zero_event_months,total_episodes,mean_monthly_episode_count,median_monthly_episode_count,maximum_monthly_episode_count
+DJF,219,217,2,1786,8.15525114155251,8,21
+MAM,219,216,3,1535,7.00913242009133,6,25
+JJA,219,217,2,1219,5.5662100456621,5,13
+SON,219,206,13,1090,4.97716894977169,5,17

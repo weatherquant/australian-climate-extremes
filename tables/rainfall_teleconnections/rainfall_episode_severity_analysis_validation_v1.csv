@@ -1,0 +1,12 @@
+metric,value
+Episode linkage input,data-derived/rainfall_teleconnections/rainfall_episodes_with_teleconnections_v1.parquet
+Episode rows,5630
+Unique episodes,5630
+First episode start,1950-01-14
+Last episode start,2022-12-25
+Responses modelled,6
+Primary model,S3_nino34_dmi_lag0
+Primary response families,Gamma-log duration and positive continuous responses; negative binomial station-count responses
+Cluster-robust unit,Episode start month
+Validation block width years,5
+Maximum absolute primary monthly residual ACF,0.128770701790246

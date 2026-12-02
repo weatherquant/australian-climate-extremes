@@ -1,0 +1,2 @@
+index_id,first_date,last_date,observed_days,expected_days,missing_days,invalid_phase_rows,invalid_amplitude_rows,active_day_fraction
+mjo_rmm,1974-06-01,2026-11-29,18885,19175,290,0,0,0.620333598093725

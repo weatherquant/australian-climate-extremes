@@ -69,3 +69,18 @@ quarto::quarto_render(
   "analysis/99_research_overview.qmd"
 )
 
+# ------------------------------------------------------------
+# Rainfall teleconnections
+# ------------------------------------------------------------
+
+quarto::quarto_render(
+  "analysis/rainfall_teleconnections/99_rainfall_teleconnections_overview.qmd"
+)
+
+quarto::quarto_render(
+  "analysis/rainfall_teleconnections/100_australian_extreme_rainfall_teleconnections_reference.qmd"
+)
+
+quarto::quarto_render(
+  "analysis/rainfall_teleconnections/101_rainfall_teleconnections_manuscript.qmd"
+)

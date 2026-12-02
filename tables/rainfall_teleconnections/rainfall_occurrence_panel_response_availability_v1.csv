@@ -1,0 +1,17 @@
+response,response_type,available_months,missing_months
+any_episode,binary_occurrence,876,0
+episode_count,count_frequency,876,0
+total_episode_duration_days,monthly_burden,876,0
+mean_episode_duration_days,conditional_on_event,856,20
+maximum_episode_duration_days,conditional_on_event,856,20
+mean_unique_stations,conditional_on_event,856,20
+maximum_unique_stations,conditional_on_event,856,20
+mean_maximum_simultaneous_stations,conditional_on_event,856,20
+maximum_simultaneous_stations,conditional_on_event,856,20
+mean_episode_area_km2,conditional_on_event,856,20
+maximum_episode_area_km2,conditional_on_event,856,20
+summed_episode_area_km2,conditional_on_event,856,20
+mean_maximum_rainfall_mm,conditional_on_event,856,20
+maximum_rainfall_mm,conditional_on_event,856,20
+mean_maximum_threshold_ratio,conditional_on_event,856,20
+maximum_threshold_ratio,conditional_on_event,856,20

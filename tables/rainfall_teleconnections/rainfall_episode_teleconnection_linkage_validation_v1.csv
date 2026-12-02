@@ -1,0 +1,13 @@
+metric,value
+Frozen rainfall episode file,data-derived/rainfall/spatial_extremes/rainfall_spatial_extreme_episodes_p975_200km_1950_2025.parquet
+Source episode rows,5835
+Episodes retained for 1950-2022,5630
+Linked episode rows,5630
+Unique episode identifiers,5630
+Episode analysis unit,National spatial episode defined at P97.5 and 200-km connectivity
+First episode start,1950-01-14
+Last episode start,2022-12-25
+Episodes 1979-2022,3269
+Primary ENSO index,nino34
+Alternative ENSO index,soi
+MJO antecedent coverage threshold,0.8
