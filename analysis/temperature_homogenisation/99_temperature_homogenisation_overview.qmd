@@ -1,0 +1,406 @@
+---
+title: "Why temperature homogenisation matters for long-term Australian climate trends"
+subtitle: "A paired analysis of raw composite and homogenised ACORN-SAT v2.3 temperature records"
+author: "Jason West"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+    fig-align: center
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Executive summary
+
+Long-term climate records are not necessarily observations from one unchanged physical site. At many Australian locations, the nominal climate record is a composite assembled from successive stations as sites move, observing environments change, screens or instruments are replaced, and observing practices evolve. Directly concatenating those segments assumes that the old and replacement sites sample the same local climate. The analyses in this study show that this assumption is often false.
+
+Using ACORN-SAT v2.3, we constructed a paired comparison in which quality-controlled but unadjusted composite observations and published homogenised observations are evaluated on identical dates and, for trend estimation, identical station-years. This design separates the effect of homogenisation from missing-data differences and network membership changes.
+
+The main findings are:
+
+- Homogenisation changes individual station trends in **both directions**. Some raw records understate warming, some overstate warming, and some change very little. This is inconsistent with homogenisation acting as a mechanical warming adjustment.
+- Across national matched-network estimates, unhomogenised records generally understate **Tmean warming by about 0.04-0.06 degrees C per decade** across multiple analysis periods and spatial-weighting schemes.
+- Tmin is particularly sensitive. Across the network, raw records generally understate Tmin warming by roughly **0.04-0.09 degrees C per decade**, with the strongest evidence from 1950 onward.
+- Tmax effects are more geographically heterogeneous and more sensitive to spatial weighting.
+- The ACORN source history contains **95 source-station transitions across 82 locations**. Simply stitching successive source records together produces median absolute transition-associated artefacts of approximately **0.23 degrees C for Tmax, 0.31 degrees C for Tmean and 0.47 degrees C for Tmin**, with individual artefacts approaching or exceeding 1-2 degrees C.
+- Artificial cooling transitions occur more often than artificial warming transitions, especially for Tmean and Tmin. Consequently, bidirectional station-level corrections need not cancel at network scale.
+- The official ACORN-SAT v2.3 adjustment catalogue contains **1,008 implemented adjustments** and **497 candidate breakpoints retained as non-significant**. Adjustments occur in both positive and negative directions.
+- For eligible source transitions with exact-date implemented sustained adjustments, the independently reconstructed splice artefact has the same sign as the official adjustment for about **89% of Tmax** and **97% of Tmin** cases. Documented relocation matches show **100% sign agreement** for both Tmax and Tmin.
+- Exact-date non-significant breakpoints provide an important internal control. Their independently reconstructed splice effects are generally much smaller than those associated with implemented adjustments.
+- Historical annual residual variability changes only modestly across observing eras, and homogenisation has little effect on year-to-year variability. Once quantified transition artefacts are considered, general early-record variability contributes little additional explanation of long-term trend corrections.
+
+The central conclusion is therefore not that historical observations are intrinsically unreliable. Random observational error is reduced by temporal and spatial averaging. The problem requiring homogenisation is **systematic discontinuity**: successive physical observing environments are not automatically climatologically comparable, and persistent level shifts do not average away.
+
+# Why homogenisation is necessary
+
+## A climate location is not necessarily one unchanged station
+
+A century-scale temperature series associated with one location can contain observations from multiple physical sites. A station may be relocated because of operational requirements, site closure, redevelopment, airport changes or the need for a better observing environment. Even modest relocations can change elevation, exposure, vegetation, surrounding surfaces, proximity to buildings or coastlines, and nocturnal boundary-layer behaviour.
+
+If the old and replacement records are concatenated without adjustment, the resulting series contains both climate variability and the effect of changing the observing system. Increasing the sample size does not solve this problem. More observations merely estimate the climate of each different observing environment more precisely.
+
+![Why homogenisation is necessary. Random observational noise can be reduced by averaging, whereas a persistent discontinuity introduced by a change in observing environment cannot.](../../figures/temperature_homogenisation/figure_01_why_homogenisation_is_needed.png){#fig-why-homogenisation width=95%}
+
+Figure @fig-why-homogenisation illustrates the fundamental distinction. Random error varies around the underlying signal and is progressively reduced by aggregation. A persistent site discontinuity instead changes the level of the record and remains present regardless of how many observations are collected.
+
+## Random error and systematic discontinuity are different problems
+
+For approximately independent, zero-mean measurement error, averaging many daily observations reduces the random component. Annual means and spatially aggregated networks therefore suppress much of the observation-level noise.
+
+A persistent discontinuity behaves differently. A step introduced by a site relocation, screen change or altered exposure remains present no matter how many observations are taken before and after the change. If such changes occur asymmetrically through time, the long-term trend is biased.
+
+The purpose of homogenisation is therefore not to remove ordinary weather variability. It is to make sequential observing environments more comparable by identifying and correcting non-climatic discontinuities.
+
+# Data and paired design
+
+The analysis uses ACORN-SAT v2.3 raw supporting data and published homogenised Tmax and Tmin observations. The validated matched dataset contains:
+
+- **112 ACORN locations**;
+- **207 primary-site periods**;
+- approximately **3.97 million daily comparison rows** from 1910 to 2021;
+- about **3.85 million matched Tmax days**;
+- about **3.83 million matched Tmin days**;
+- about **3.79 million matched Tmean days**.
+
+![Spatial representation of the 112-location ACORN network. Voronoi cells show the Australian land area nearest to each ACORN location and therefore the geographic sampling weight assigned in the primary national analysis.](../../figures/temperature_homogenisation/figure_07_acorn_voronoi_network.png){#fig-voronoi-network width=95%}
+
+Figure @fig-voronoi-network shows why station density matters when constructing a national index. Coastal southeastern Australia contains many closely spaced stations, whereas individual inland stations represent much larger areas. The Voronoi weights are therefore sampling-representation weights rather than literal physical temperature footprints.
+
+Annual raw and homogenised values are calculated from identical matched dates. A station-year must satisfy the predefined 90% paired daily completeness requirement before it enters annual analysis. Consequently, differences between raw and homogenised trends cannot be produced by different missing-data patterns.
+
+The daily adjustment is defined as
+
+$$
+A_{s,t}=T^{hom}_{s,t}-T^{raw}_{s,t}.
+$$
+
+For station trends, the primary estimand is
+
+$$
+\Delta\beta_s=\beta^{hom}_s-\beta^{raw}_s,
+$$
+
+reported in degrees C per decade.
+
+A positive value means that the unhomogenised record understates warming; a negative value means that it overstates warming.
+
+# Effects at individual stations
+
+Station trends were estimated for Tmax, Tmin and Tmean over prespecified periods beginning in 1910, 1950, 1970 and 1990 and ending in 2021. Raw and homogenised fits always use the same annual observations.
+
+![Paired raw and homogenised station trends for 1910–2021. Points above the 1:1 line indicate stations where the raw record understates warming; points below indicate stations where the raw record overstates warming.](../../figures/temperature_homogenisation/figure_02_station_trends_raw_vs_homogenised.png){#fig-station-trends width=100%}
+
+Figure @fig-station-trends makes an important feature of the results immediately apparent: homogenisation changes trends in both directions. The network-wide result therefore emerges from the historical distribution of discontinuities rather than from uniformly increasing individual station trends.
+
+For 1910-2021, the median station trend effect was approximately:
+
+| Element | Median raw trend | Median homogenised trend | Median homogenised-minus-raw effect |
+|---|---:|---:|---:|
+| Tmax | 0.077 | 0.100 | +0.017 |
+| Tmean | 0.085 | 0.117 | +0.034 |
+| Tmin | 0.072 | 0.130 | +0.071 |
+
+All values are degrees C per decade.
+
+Crucially, the station-level effects occur in both directions. For 1910-2021 Tmax, 32 eligible stations had raw records that understated warming, 23 overstated warming and four had a negligible effect under the predefined threshold. For Tmin, 43 understated warming, 11 overstated warming and four were negligible.
+
+Large examples also occur in both directions. Port Hedland Tmax has a raw trend substantially greater than its homogenised trend, whereas Darwin, Mackay and Charleville show substantial increases after homogenisation. Sydney Observatory Hill is another example in which homogenisation reduces the long-term Tmax trend. These cases demonstrate that the procedure is responding to station history rather than imposing a predetermined trend direction.
+
+# The naive-stitching counterfactual
+
+The quality-controlled unadjusted ACORN composite provides a direct counterfactual: what would happen if designated old and replacement source-station records were simply concatenated without homogenisation?
+
+The primary-site history contains **95 source transitions across 82 ACORN locations**, occurring between 1939 and 2018. To quantify transition-associated artefacts, five complete annual means before and after each source transition were compared, excluding the transition year itself where a mid-year change could mix two sites.
+
+The raw splice artefact was defined as
+
+$$
+S_b=(\bar T^{raw}_{post}-\bar T^{raw}_{pre})-
+(\bar T^{hom}_{post}-\bar T^{hom}_{pre}).
+$$
+
+A negative value means that naive stitching introduces artificial cooling; a positive value means that it introduces artificial warming.
+
+## Transition effects are large enough to matter
+
+Among eligible transitions, median absolute splice artefacts were:
+
+| Element | Median signed artefact | Median absolute artefact | Maximum absolute artefact |
+|---|---:|---:|---:|
+| Tmax | -0.077 | 0.234 | 1.62 |
+| Tmean | -0.195 | 0.312 | 1.26 |
+| Tmin | -0.292 | 0.468 | 2.01 |
+
+The effects occur in both directions, but artificial cooling is more common:
+
+| Element | Artificial warming | Artificial cooling | Small effect |
+|---|---:|---:|---:|
+| Tmax | 20.5% | 47.0% | 32.5% |
+| Tmean | 21.9% | 61.6% | 16.4% |
+| Tmin | 24.4% | 57.3% | 18.3% |
+
+This directional asymmetry explains how a procedure that makes positive and negative station-level corrections can nevertheless produce a positive national trend correction.
+
+![Three real source-station transitions illustrating artificial cooling, artificial warming and a negligible splice effect. Grey-blue shows the quality-controlled raw stitched composite, red shows the homogenised record, and the dashed line marks the documented source-station transition.](../../figures/temperature_homogenisation/figure_03_real_source_transition_examples.png){#fig-transition-examples width=95%}
+
+## Examples
+
+Figure @fig-transition-examples demonstrates why the sign of a homogenisation correction cannot be predetermined. A replacement site can be systematically cooler, systematically warmer, or effectively comparable with the preceding site.
+
+At Port Hedland, the 1948 Tmin source transition produces a raw pre/post change of about -1.66 degrees C, while the homogenised local change is about +0.35 degrees C. The implied raw splice artefact is approximately -2.01 degrees C.
+
+At Charleville, the 1949 Tmax transition produces a raw local change of about -2.23 degrees C compared with about -0.61 degrees C in the homogenised series, an artefact of roughly -1.62 degrees C.
+
+Conversely, Halls Creek Tmin around the 1950 source transition exhibits artificial warming in the raw splice. The raw local change is approximately +2.30 degrees C compared with about +0.74 degrees C after homogenisation, implying an artificial warming artefact of about +1.56 degrees C.
+
+These opposite-sign cases are important. Homogenisation does not erase all change across a transition. It removes the additional component assessed as non-climatic while retaining climate variation supported by the homogenised record and reference network.
+
+# Official breakpoint and adjustment metadata
+
+The official ACORN-SAT v2.3 adjustment workbook contains:
+
+- **1,008 implemented adjustments**;
+- **497 candidate breakpoints retained as non-significant**;
+- **1,505 total breakpoint records**;
+- dates from 1913 to 2019;
+- documented causes, reference periods and reference stations for implemented records.
+
+Implemented causes include station moves or relocations, merges and composite changes, screen changes, site or environmental changes, and statistically detected discontinuities.
+
+Implemented relocation adjustments occur in both directions. The median relocation adjustment is negative for both Tmax and Tmin, but substantial positive adjustments also occur. This is inconsistent with a homogenisation system that simply increases historical warming.
+
+An additional station identifier, 023090, appears in the official catalogue but not in the 112-location matched daily analysis. Its four move-related records are all non-significant candidate breakpoints and none is an implemented adjustment. The official metadata were therefore preserved faithfully rather than filtered to the analysis network.
+
+# Linking station transitions to official adjustments
+
+The independently derived transition inventory was linked to the official adjustment catalogue by station, element and date. Exact-date matching was primary; windows of plus or minus 31, 183 and 365 days were retained as descriptive sensitivity checks.
+
+## Most source transitions coincide exactly with implemented adjustments
+
+Among eligible source transitions, exact-date implemented matches occur for:
+
+- **56 of 83 Tmax transitions (67.5%)**;
+- **63 of 82 Tmin transitions (76.8%)**.
+
+Allowing 31 days increases these only slightly, to about 69.9% for Tmax and 80.5% for Tmin. Wider windows add little. The correspondence is therefore genuinely concentrated on source-transition dates.
+
+## Direction and magnitude are highly coherent
+
+For exact-date implemented sustained adjustments:
+
+| Element | Linked pairs | Sign agreement | Pearson r | Spearman r | Median absolute size difference |
+|---|---:|---:|---:|---:|---:|
+| Tmax | 56 | 89.3% | 0.922 | 0.934 | 0.027 degrees C |
+| Tmin | 63 | 96.8% | 0.880 | 0.880 | 0.027 degrees C |
+
+For records explicitly classified as moves or relocations, sign agreement is **100% for both Tmax and Tmin**.
+
+The raw splice and official adjustment estimates are not expected to be identical. The splice diagnostic uses five-year annual means, whereas ACORN uses neighbouring reference stations, varying reference periods and, where appropriate, monthly or distribution-dependent transfer functions. Parallel or overlapping operation of old and replacement stations can provide a particularly direct comparison between observing environments.
+
+The very close numerical correspondence is therefore best interpreted as validation that the raw composite reconstruction, homogenised matching, transition dates and published adjustment implementation are internally coherent. Because the homogenised series already contains the official adjustments, this comparison is not wholly independent evidence that every adjustment magnitude is optimal.
+
+![Relationship between independently reconstructed source-transition splice artefacts and official ACORN-SAT adjustment sizes. Exact-date implemented adjustments closely follow the direction and magnitude of the reconstructed discontinuities; non-significant candidate breakpoints provide an internal control.](../../figures/temperature_homogenisation/figure_04_splice_artefact_vs_official_adjustment.png){#fig-adjustment-validation width=95%}
+
+The correspondence in Figure @fig-adjustment-validation is particularly strong for documented station moves. Importantly, points occur on both sides of zero: the adjustment system corrects artificial warming as well as artificial cooling.
+
+## Non-significant breakpoints are an important control
+
+Exact-date implemented breakpoints have median absolute independently reconstructed splice artefacts of approximately:
+
+- **0.321 degrees C for Tmax**;
+- **0.554 degrees C for Tmin**.
+
+By contrast, exact-date candidate breakpoints retained as non-significant have median absolute splice artefacts of only approximately:
+
+- **0.0027 degrees C for Tmax**;
+- **0.0023 degrees C for Tmin**.
+
+Material splice effects greater than 0.1 degrees C occur for about 86% of implemented Tmax matches and 94% of implemented Tmin matches, compared with only about 23% and 17% respectively among non-significant exact-date candidates.
+
+This provides a strong internal control: the homogenisation system does not simply adjust every move or candidate breakpoint.
+
+# Effect on long-term Australian trends
+
+National matched-network anomaly series were constructed using identical raw and homogenised station-years. Three spatial representations were used:
+
+1. Australia-clipped ACORN Voronoi area weighting, the primary geographic estimate;
+2. five-degree latitude-band weighting;
+3. equal-station weighting.
+
+Voronoi weights are interpreted as sampling-representation weights, not literal footprints over which a station directly measures temperature.
+
+## Primary Voronoi-weighted effects
+
+| Period | Tmax effect | Tmean effect | Tmin effect |
+|---|---:|---:|---:|
+| 1910-2021 | +0.061 | +0.052 | +0.043 |
+| 1950-2021 | +0.038 | +0.048 | +0.065 |
+| 1970-2021 | +0.048 | +0.054 | +0.067 |
+| 1990-2021 | +0.048 | +0.057 | +0.081 |
+
+Values are homogenised minus raw trend in degrees C per decade.
+
+Tmean is particularly robust to weighting choice. Across the three schemes and four periods, the homogenisation effect is consistently positive and generally about **0.04-0.06 degrees C per decade**.
+
+Tmin is also consistently positive, broadly about **0.04-0.09 degrees C per decade**, although the 1910-2021 Voronoi bootstrap interval narrowly includes zero. Evidence from 1950 onward is much stronger.
+
+Tmax is more geographically heterogeneous. Its estimated national effect varies more with weighting, particularly for recent periods. This sensitivity should be reported rather than hidden.
+
+![Effect of homogenisation on paired Australian network temperature trends. Points show homogenised-minus-raw trend differences for three spatial-weighting methods; error bars are paired station-bootstrap 95% intervals. Positive values indicate that the unhomogenised network understates warming.](../../figures/temperature_homogenisation/figure_05_national_trend_effects.png){#fig-national-trend-effects width=100%}
+
+Figure @fig-national-trend-effects shows that the Tmean result is highly consistent across spatial representations and analysis periods. Tmin also shows a consistently positive correction, particularly from 1950 onward. Tmax is more geographically heterogeneous and consequently more sensitive to spatial weighting.
+
+## Spatial coverage caveat
+
+The century-scale frozen network uses only the subset of stations with sufficiently complete long records. In Voronoi terms, those eligible stations account for roughly 42-47% of the original full-network weights before renormalisation. The 1910 series should therefore be described as a spatially weighted long-record subset rather than as a complete operational reconstruction of Australian temperature.
+
+Analyses beginning in 1950, 1970 and 1990 have progressively stronger spatial representation.
+
+# Could historical instruments or observation precision explain the result?
+
+The measurement-era analysis was designed to distinguish random observational uncertainty from systematic discontinuity. The era labels are descriptive calendar groupings and do not imply that every station used the same technology at the same time.
+
+## Annual variability changes only modestly
+
+Median raw annual residual standard deviation for Tmax is approximately:
+
+- 0.567 degrees C in 1910-1949;
+- 0.559 degrees C in 1950-1969;
+- 0.555 degrees C in 1970-1989;
+- 0.494 degrees C in 1990-1999;
+- 0.564 degrees C in 2000-2021.
+
+Tmin residual variability declines somewhat from about 0.506 degrees C in 1910-1949 to about 0.427 degrees C in 2000-2021, but the change is modest relative to the size of documented station discontinuities.
+
+More importantly, homogenisation changes annual residual standard deviations and first-difference variability only slightly, generally by around hundredths of a degree or less. Homogenisation is therefore not materially smoothing interannual climate variability.
+
+![Random historical variability and persistent source-transition discontinuities are different statistical problems. Annual residual variability changes relatively little between broad observing eras, whereas source-station transitions introduce persistent offsets large enough to alter long-term trends.](../../figures/temperature_homogenisation/figure_06_random_noise_vs_systematic_discontinuity.png){#fig-noise-versus-discontinuity width=95%}
+
+Figure @fig-noise-versus-discontinuity summarises the distinction. Ordinary observation noise affects the uncertainty of individual measurements and averages down through aggregation. A persistent station discontinuity instead changes the level of the record and therefore propagates into a long-term trend unless explicitly addressed.
+
+## Recording resolution does not show a simple early-to-modern precision improvement
+
+The fraction of raw daily values ending at whole or half degrees is around 11% before 1970, rises to roughly 25-27% during 1970-1989, remains near 25% in the 1990s and is around 21% after 2000.
+
+This pattern demonstrates changing recording or digitisation conventions, but it does not support the simple proposition that pre-1950 observations were universally coarser and that modern records merely became progressively more precise. Decimal heaping should not be interpreted as direct instrument accuracy without station-level instrumentation metadata.
+
+## Early variability explains little of the trend correction once transitions are considered
+
+For absolute 1910-2021 station trend corrections, earliest-era residual variability alone explains about:
+
+- 4% of variance for Tmax;
+- 12% for Tmean;
+- 4% for Tmin.
+
+The largest quantified source-transition artefact explains approximately:
+
+- 10% for Tmax;
+- 15% for Tmean;
+- 9% for Tmin.
+
+In models containing both predictors, early residual variability is no longer informative: its p-values are about 0.57 for Tmax, 0.54 for Tmean and 0.85 for Tmin. The transition-artefact predictor remains stronger, including a resolved Tmean association and borderline Tmax/Tmin associations in the smaller common-station subsets.
+
+This is consistent with the physical distinction between random error and systematic discontinuity. Ordinary measurement noise affects precision. A persistent site discontinuity affects level and therefore trend.
+
+# Discussion
+
+## Homogenisation is not trend manufacturing
+
+Several independent features of the analysis argue against a predetermined warming adjustment:
+
+- station trend corrections occur in both directions;
+- source-transition splice artefacts occur in both directions;
+- official relocation adjustments occur in both directions;
+- some raw records overstate warming and are corrected downward;
+- hundreds of candidate breakpoints are retained as non-significant;
+- recent-period Tmax effects can vary in sign under different spatial-weighting schemes.
+
+The national warming correction emerges because historical observing-system changes are not directionally balanced, particularly for Tmin.
+
+## Why Tmin is especially sensitive
+
+Minimum temperature is strongly influenced by local nocturnal conditions and can be particularly sensitive to site exposure, vegetation, surrounding surfaces, urban or airport environments, shelter changes and small-scale boundary-layer structure. The larger Tmin splice artefacts and adjustment magnitudes are therefore physically plausible and consistent with its stronger network-level homogenisation effect.
+
+## Why parallel observations matter
+
+Where old and replacement sites operate concurrently, the two observing environments can be compared under broadly common synoptic weather. Such overlap is particularly valuable because the difference between sites is observed directly rather than inferred solely from non-overlapping periods. ACORN also uses neighbouring reference stations and transfer functions, allowing adjustments to vary by month and location within the daily temperature distribution.
+
+A future methodological extension could examine the individual transfer-function files and overlapping periods directly. This is not required to establish the present result, but it would provide a detailed demonstration of how distributional quantile mapping differs from a simple scalar offset.
+
+## Limitations
+
+This analysis does not reconstruct the Bureau's operational national gridded temperature product. It estimates homogenisation effects within a matched ACORN station network under three explicit spatial-weighting schemes.
+
+The five-year transition diagnostic is an attribution aid rather than an independent experimental estimate of the true relocation effect. Because it compares raw and homogenised series, its close agreement with the official adjustment catalogue primarily validates reconstruction and implementation.
+
+The observing-era analysis uses broad calendar eras rather than exact station-level instrument histories. Decimal heaping indicates changes in recording conventions but should not be equated directly with thermometer accuracy.
+
+Finally, the early twentieth-century network is spatially sparse. Century-scale results therefore deserve greater spatial-coverage qualification than the post-1950 analyses.
+
+# Conclusions
+
+Long-term Australian temperature records cannot be treated as simple sequences of perfectly comparable observations from unchanged sites. Many records are composites of successive physical stations and observing environments. Direct concatenation introduces systematic discontinuities that can be several tenths of a degree and occasionally more than 1-2 degrees C.
+
+These discontinuities occur in both directions. Homogenisation can increase a station trend, reduce it, or leave it nearly unchanged. However, historical changes in the Australian observing network are not directionally symmetric. Artificial cooling transitions occur more often, especially for Tmean and Tmin, so leaving the records unhomogenised generally biases national warming estimates downward.
+
+The matched-network results indicate that omission of homogenisation typically reduces estimated Australian Tmean warming by about **0.04-0.06 degrees C per decade** and Tmin warming by approximately **0.04-0.09 degrees C per decade**, depending on period and spatial representation. Tmax effects are more heterogeneous.
+
+Historical random measurement uncertainty does not explain these findings. Annual residual variability differs only modestly across eras, homogenisation has little effect on year-to-year variability, and early-period noisiness contributes little explanatory information once source-transition discontinuities are considered.
+
+The essential reason for homogenisation is therefore straightforward: **successive observing environments are different samples of local climate, and persistent differences between those samples do not disappear through averaging.** Homogenisation is required to prevent changes in the observing system from being mistaken for changes in climate.
+
+# Reproducibility and provenance
+
+The analysis is organised as a sequence of frozen, auditable checkpoints:
+
+```text
+01_validate_analysis_inputs.R
+02_fit_paired_station_trends.R
+03_build_paired_network_series.R
+04_build_acorn_spatial_weights.R
+05_quantify_source_transition_bias.R
+06_ingest_acorn_adjustment_metadata.R
+07_link_adjustments_to_station_history.R
+08_measurement_era_diagnostics.R
+99_temperature_homogenisation_overview.qmd
+```
+
+Original ACORN source material is preserved separately from derived products. Official adjustment metadata are ingested losslessly from the ACORN-SAT v2.3 raw-data and supporting-information bundle. Derived tables and Parquet products are written under the temperature homogenisation workstream and are not used to overwrite source data.
+
+The current development branch is `temperature-homogenisation`. The analytical checkpoints through the measurement-era diagnostics have been committed and pushed before preparation of this synthesis.
+
+# Appendix A: Core analytical outputs
+
+Primary tables are stored under:
+
+```text
+tables/temperature_homogenisation/
+```
+
+and machine-readable derived products under:
+
+```text
+data-derived/temperature_homogenisation/
+```
+
+Key outputs include paired station trends, national network trends under three spatial-weighting schemes, source-transition artefacts, official adjustment metadata, transition-to-breakpoint linkage diagnostics and observing-era variability summaries.
+
+# Appendix B: Interpretation guide
+
+When communicating these results, retain the following distinctions:
+
+1. **Raw** means quality-controlled but unadjusted ACORN source composites, not un-quality-controlled observations.
+2. **Homogenised-minus-raw trend** measures the effect of homogenisation within the matched network; it is not automatically the difference from the operational national gridded series.
+3. **Voronoi weights** describe geographic sampling representation, not the literal physical footprint of each station.
+4. **Transition splice artefacts** quantify the discontinuity expressed in the paired raw-versus-homogenised composite around source transitions; they are not independent instrument-calibration experiments.
+5. **Official breakpoint agreement** validates reconstruction and linkage but is not wholly independent evidence of optimal adjustment magnitude.
+6. **Era labels** are descriptive calendar groupings, not exact station-level instrument classifications.
+7. The central scientific contrast is between random error, which averages down, and persistent systematic discontinuity, which does not.

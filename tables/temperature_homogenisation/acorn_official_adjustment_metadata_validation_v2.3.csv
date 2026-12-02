@@ -1,0 +1,15 @@
+metric,value
+Official workbook source,v2.3-raw-data-info-bundle/ACORN-SAT-v2.3-adjustments-summary.xlsx
+Source version,2.3
+Workbook sheets,Non-sig; Adjustments
+Implemented adjustments,1008
+Non-significant breakpoints,497
+Total breakpoint records,1505
+Unique ACORN locations,113
+Tmax records,720
+Tmin records,785
+Earliest breakpoint,1913-01-01
+Latest breakpoint,2019-01-01
+Implemented records with documented cause,1008
+Implemented records with reference stations,1007
+Maximum absolute implemented size C,2.16

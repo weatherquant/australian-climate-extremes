@@ -1,0 +1,23 @@
+metric,value
+ACORN locations,112
+Voronoi cells,112
+Positive-area cells,112
+Stations intersecting own cell,109
+Original Australian domain area km2,7687839.21559113
+Simplified Australian domain area km2,7688088.11142289
+Simplification tolerance m,1000
+Simplification area change km2,248.89583176095
+Simplification area change percent,3.2375265e-03
+Summed cell area km2,7688088.11142287
+Reconstructed union area km2,7688088.11142286
+Relative cell-area error vs simplified domain,2.7861828e-15
+Relative cell-area error vs original domain,3.2375265e-05
+Relative overlap error,6.0569192e-16
+Weight sum,1
+Minimum cell area km2,369.011367805688
+Maximum cell area km2,471465.125820816
+Minimum station-own-cell distance m,0
+Maximum station-own-cell distance m,162.188788056066
+Zero-neighbour cells,0
+Analysis CRS EPSG,3577
+Boundary source,Validated rainfall domain: data-derived/rainfall/spatial_extremes/rainfall_spatial_analysis_domain.gpkg [layer: analysis_domain]

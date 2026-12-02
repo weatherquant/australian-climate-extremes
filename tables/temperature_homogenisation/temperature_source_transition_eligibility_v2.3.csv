@@ -1,0 +1,4 @@
+element,transitions,eligible_transitions,insufficient_transitions,median_pre_valid_years,median_post_valid_years
+tmax,95,83,12,5,5
+tmean,95,73,22,5,5
+tmin,95,82,13,5,5

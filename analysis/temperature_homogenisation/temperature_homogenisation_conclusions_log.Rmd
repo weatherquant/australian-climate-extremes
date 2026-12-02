@@ -1,0 +1,56 @@
+# Temperature homogenisation analytical conclusions log
+
+This document records the principal conclusions established during the temperature homogenisation workstream. It is intended as a source for the eventual integrated report and should be updated only when a completed checkpoint materially changes an interpretation.
+
+## Paired input validation
+
+- The matched analysis contains 112 ACORN locations, 207 primary-site periods and approximately 3.97 million comparison rows through 2021.
+- Raw and homogenised annual values are calculated from identical matched dates, preventing missingness differences from masquerading as homogenisation effects.
+- Stored daily adjustments exactly equal homogenised minus raw values within floating-point precision.
+
+## Station-level trend effects
+
+- Homogenisation changes station trends in both directions. Raw records understate warming at some stations, overstate warming at others and have little trend effect at a minority.
+- Across long-record stations, median homogenised-minus-raw trend differences are positive, especially for Tmin.
+- Large examples occur in both directions, demonstrating that homogenisation is not a mechanical warming procedure.
+
+## Paired national-network effects
+
+- Under Voronoi, latitude-band and equal-station weighting, Tmean homogenisation effects are consistently positive across 1910-2021, 1950-2021, 1970-2021 and 1990-2021.
+- Across weighting methods, unhomogenised records generally understate Tmean warming by about 0.04-0.06 degrees C per decade.
+- Tmin effects are also consistently positive, broadly about 0.04-0.09 degrees C per decade, with strongest evidence from 1950 onward.
+- Tmax effects are more geographically heterogeneous and weighting-sensitive.
+- Voronoi weights are sampling-representation weights, not literal physical footprints of station observations.
+- The 1910 analysis uses a reduced long-record subset and is less spatially complete than analyses beginning in 1950 or later.
+
+## Source-station splice artefacts
+
+- The ACORN record contains 95 source-station transitions across 82 locations from 1939 to 2018.
+- Directly concatenating old and replacement station segments introduces transition-associated artefacts in both directions.
+- Median absolute raw splice artefacts are approximately 0.23 degrees C for Tmax, 0.31 degrees C for Tmean and 0.47 degrees C for Tmin.
+- Artificial cooling transitions are more common than artificial warming transitions, especially for Tmean and Tmin, explaining why bidirectional station corrections can yield a positive network trend correction.
+- Individual splice artefacts can approach or exceed 1-2 degrees C.
+- Persistent splice discontinuities do not diminish merely because more daily observations are averaged.
+
+## Official adjustment metadata
+
+- The official ACORN-SAT v2.3 workbook contains 1,008 implemented adjustments and 497 candidate breakpoints retained as non-significant.
+- Implemented adjustment causes include moves/relocations, merges/composite changes, screen changes, site/environment changes and statistically detected discontinuities.
+- Adjustments occur in both positive and negative directions.
+- The workbook includes 113 station identifiers because station 023090 has four non-significant move-related candidate breakpoints but no implemented adjustments; the matched daily analysis contains 112 locations.
+
+## Linkage between station history and official adjustments
+
+- Exact-date implemented adjustments occur for about 67.5% of eligible Tmax transitions and 76.8% of eligible Tmin transitions.
+- For exact-date implemented sustained adjustments, sign agreement with reconstructed splice artefacts is about 89% for Tmax and 97% for Tmin.
+- Pearson correlations between official scalar adjustment size and reconstructed splice artefact are about 0.92 for Tmax and 0.88 for Tmin; median absolute differences are about 0.027 degrees C.
+- Documented relocation matches show 100% sign agreement for both Tmax and Tmin.
+- Exact-date implemented breakpoints have much larger independent splice artefacts than exact-date non-significant candidates. This shows that the system does not adjust every move or candidate breakpoint.
+- Many exact-date links have overlap, parallel-run or merge evidence, providing direct comparison between old and replacement observing environments.
+- Close agreement validates reconstruction, matching and linkage. It is not by itself wholly independent proof that every official adjustment is optimal because the homogenised series already contains those adjustments.
+
+## Core explanatory distinction
+
+- Averaging reduces independent, approximately zero-mean random measurement error.
+- Averaging cannot remove systematic changes caused by station relocation, changed exposure, changed shelter, changed instruments, changed observing practices or persistent local environmental change.
+- Homogenisation is required because a nominal long-term climate location often combines samples from different physical observing environments.

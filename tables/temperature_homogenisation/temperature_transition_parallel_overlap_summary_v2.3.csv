@@ -1,0 +1,5 @@
+element,overlap_or_parallel_evidence,linked_pairs,median_absolute_splice_artifact_c,median_absolute_official_adjustment_size_c,sign_agreement_fraction
+tmax,TRUE,42,0.290121783149854,0.445,0.857142857142857
+tmax,FALSE,14,0.453958207774651,0.53,1
+tmin,TRUE,49,0.599709042999397,0.63,0.959183673469388
+tmin,FALSE,14,0.439693233172602,0.445,1
