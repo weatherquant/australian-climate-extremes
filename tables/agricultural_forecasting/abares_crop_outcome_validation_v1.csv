@@ -1,0 +1,17 @@
+metric,value
+Snapshot input,data-derived/agricultural_forecasting/abares_crop_state_vintage_snapshots_v1.parquet
+Forecast input,data-derived/agricultural_forecasting/abares_crop_forecast_vintages_v1.parquet
+Snapshot historical measure rows,39702
+Revision-history rows,19851
+Candidate outcome groups,756
+Mature outcome groups,735
+Unresolved outcome groups,21
+Forecast rows,579
+Forecast rows with outcomes,432
+Forecast rows eligible for scoring,348
+Score groups,84
+Duplicate outcomes,0
+Minimum months after crop-year end,12
+Stable transitions required,4
+Relative revision tolerance,0.01
+Primary interpretation,"ABARES ex-post non-forecast reference, not independent ground truth"
