@@ -74,11 +74,20 @@ provenance_file <- file.path(output_dir,
 legacy_probe_audit_file <- file.path(table_output_dir,
                                      "abares_crop_report_legacy_attachment_audit_v1.csv")
 
-# Verified official report pages and workbook endpoints. These are seed
-# evidence only. Discovery always searches the official series/archive
-# pages and does not stop at these releases.
+# Verified official report pages and workbook endpoints.
+# These are seed evidence only. Discovery always searches the
+# official series/archive pages and does not stop at these releases.
+
 verified_seed_assets <- data.table::data.table(
-  report_number = c(220L, 220L, 219L, 219L, 218L, 218L, 217L, 217L),
+  
+  report_number = c(
+    220L, 220L,
+    219L, 219L,
+    218L, 218L,
+    217L, 217L,
+    215L, 215L
+  ),
+  
   publication_date = as.Date(
     c(
       "2026-12-01",
@@ -88,41 +97,95 @@ verified_seed_assets <- data.table::data.table(
       "2026-06-02",
       "2026-06-02",
       "2026-03-03",
-      "2026-03-03"
+      "2026-03-03",
+      "2025-09-01",
+      "2025-09-01"
     )
   ),
+  
   report_page_url = c(
-    rep(paste0(current_series_url, "/december-2026"), 2L),
-    rep(paste0(current_series_url, "/september-2026"), 2L),
-    rep(paste0(current_series_url, "/june-2026"), 2L),
-    rep(paste0(current_series_url, "/march-2026"), 2L)
+    rep(
+      paste0(
+        current_series_url,
+        "/december-2026"
+      ),
+      2L
+    ),
+    
+    rep(
+      paste0(
+        current_series_url,
+        "/september-2026"
+      ),
+      2L
+    ),
+    
+    rep(
+      paste0(
+        current_series_url,
+        "/june-2026"
+      ),
+      2L
+    ),
+    
+    rep(
+      paste0(
+        current_series_url,
+        "/march-2026"
+      ),
+      2L
+    ),
+    
+    rep(
+      "https://www.agriculture.gov.au/abares/research-topics/agricultural-outlook/australian-crop-report/september-2025",
+      2L
+    )
   ),
-  asset_type = rep(c(
-    "crop_data_workbook", "state_data_workbook"
-  ), 4L),
+  
+  asset_type = rep(
+    c(
+      "crop_data_workbook",
+      "state_data_workbook"
+    ),
+    5L
+  ),
+  
   asset_label = c(
     "Crop Data Underpinning: December 2026 No. 220",
     "State Data Underpinning: December 2026 No. 220",
+    
     "Crop Data Underpinning: September 2026 No. 219",
     "State Data Underpinning: September 2026 No. 219",
+    
     "Crop Data Underpinning: June 2026 No. 218",
     "State Data Underpinning: June 2026 No. 218",
+    
     "Crop Data Underpinning: March 2026 No. 217",
-    "State Data Underpinning: March 2026 No. 217"
+    "State Data Underpinning: March 2026 No. 217",
+    
+    "Crop Data Underpinning: September 2025 No. 215",
+    "State Data Underpinning: September 2025 No. 215"
   ),
+  
   asset_url = c(
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038803/2/.xlsx",
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038803/3/.xlsx",
+    
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038523/2/__AustCropRrt20260901_v1.0.0.xlsx",
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038523/3/__AustCropRrt20260901_v1.0.0.xlsx",
+    
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038201/2/02_AustCropRrt20260602_CropData_v1.0.0.xlsx",
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038201/3/03_AustCropRrt20260602_StateCropData_v1.0.0.xlsx",
+    
     "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038001/2/02_AustCropRrt20260303_CropData_v1.0.0.xlsx",
-    "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038001/3/03_AustCropRrt20260303_StateCropData_v1.0.0.xlsx"
+    "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038001/3/03_AustCropRrt20260303_StateCropData_v1.0.0.xlsx",
+    
+    "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1037263/2/_v1.0.0.xlsx",
+    "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1037263/3/_v1.0.0.xlsx"
   ),
+  
   discovery_source = "verified_seed"
 )
-
 # ============================================================
 # Packages and directories
 # ============================================================

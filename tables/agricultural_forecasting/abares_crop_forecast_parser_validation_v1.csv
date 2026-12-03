@@ -1,16 +1,16 @@
 metric,value
 Asset manifest input,tables/agricultural_forecasting/abares_crop_report_asset_manifest_v1.csv
 Report manifest input,tables/agricultural_forecasting/abares_crop_report_manifest_v1.csv
-Available workbook candidates,80
-State workbooks identified,27
+Available workbook candidates,82
+State workbooks identified,28
 First report parsed,193
 Last report parsed,220
-Reports parsed,27
-State sheets parsed,189
-Snapshot measure rows,39312
-Snapshot wide rows,19656
-Forecast benchmark rows,558
-Forecast reports,27
+Reports parsed,28
+State sheets parsed,196
+Snapshot measure rows,40866
+Snapshot wide rows,20433
+Forecast benchmark rows,579
+Forecast reports,28
 Forecast states,7
 Forecast commodities,3
 Forecast crop years,8

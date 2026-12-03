@@ -913,15 +913,86 @@ if (nrow(state_workbooks) == 0L) {
   stop("No ABARES state workbooks were identified structurally.", call. = FALSE)
 }
 
+# ============================================================
+# Resolve multiple structurally valid state workbooks
+#
+# Prefer an asset explicitly classified by acquisition as the
+# verified state_data_workbook. Historical slot probes remain
+# preserved for provenance but must not supersede a verified
+# official state workbook.
+# ============================================================
+
+state_workbooks[
+  ,
+  verified_state_workbook :=
+    asset_url %in%
+    assets[
+      asset_type ==
+        "state_data_workbook",
+      asset_url
+    ]
+]
+
+
+state_workbooks[
+  ,
+  verified_seed_state_workbook :=
+    asset_url %in%
+    assets[
+      asset_type ==
+        "state_data_workbook" &
+        grepl(
+          "1037263/3",
+          asset_url,
+          fixed = TRUE
+        ),
+      asset_url
+    ]
+]
+
+
+data.table::setorder(
+  state_workbooks,
+  report_number,
+  -verified_seed_state_workbook,
+  -verified_state_workbook,
+  asset_url
+)
+
+
+state_workbook_duplicates <- state_workbooks[
+  ,
+  .N,
+  by = report_number
+][
+  N > 1L
+]
+
+
+if (nrow(state_workbook_duplicates) > 0L) {
+  
+  message(
+    "\nMultiple structurally valid state workbooks detected for: ",
+    paste(
+      state_workbook_duplicates$report_number,
+      collapse = ", "
+    ),
+    ". Preferred verified state workbook retained."
+  )
+}
+
+
+state_workbooks <- state_workbooks[
+  ,
+  .SD[1L],
+  by = report_number
+]
+
+
 if (anyDuplicated(state_workbooks$report_number) > 0L) {
-  duplicated_reports <- state_workbooks[
-    duplicated(report_number) | duplicated(report_number, fromLast = TRUE),
-    unique(report_number)
-  ]
   
   stop(
-    "Multiple state workbooks were identified for report(s): ",
-    paste(duplicated_reports, collapse = ", "),
+    "State-workbook resolution still contains duplicated report numbers.",
     call. = FALSE
   )
 }
