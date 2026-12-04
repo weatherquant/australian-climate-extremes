@@ -1,0 +1,14 @@
+name,alias,type
+objectid,OBJECTID,esriFieldTypeOID
+sa2_code_2021,SA2_CODE_2021,esriFieldTypeString
+sa2_name_2021,SA2_NAME_2021,esriFieldTypeString
+state_code_2021,STATE_CODE_2021,esriFieldTypeString
+area_albers_sqkm,AREA_ALBERS_SQKM,esriFieldTypeDouble
+data_item,DATA_ITEM,esriFieldTypeString
+area_ha,AREA_HA,esriFieldTypeInteger
+value,VALUE,esriFieldTypeDouble
+prod_tonnes,PROD_TONNES,esriFieldTypeInteger
+business_count,BUSINESS_COUNT,esriFieldTypeInteger
+globalid,globalid,esriFieldTypeGlobalID
+Shape__Area,Shape__Area,esriFieldTypeDouble
+Shape__Length,Shape__Length,esriFieldTypeDouble
