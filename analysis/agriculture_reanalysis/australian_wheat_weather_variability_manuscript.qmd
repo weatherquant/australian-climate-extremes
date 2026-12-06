@@ -1,0 +1,147 @@
+---
+title: "Australian wheat production variability, growing-season weather and the limits of early yield forecasting"
+author: "Jason West"
+date: "2026-12-07"
+subtitle: "Working manuscript | Exploratory analysis, not yet submitted"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=25mm
+  docx:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: wheat_weather_references.bib
+---
+
+## Abstract {.unnumbered}
+
+We assembled historical Australian wheat outcomes, ABARES production forecast vintages, wheat-area-weighted meteorology from NASA POWER, and a limited independent comparison with BARRA-R2 and Bureau of Meteorology (BOM) station observations. For 21 matched state-year forecasts from five crop years, ABARES mean absolute production error declined from 1,722 kt in June to 1,099 kt in September, 524 kt in December and 228 kt in March. A symmetric decomposition of June production errors attributed larger mean absolute contributions to yield than area in every state. Retrospective rolling-origin independent yield models did not surpass ABARES: the June trend-plus-weather model had MAE 2,086 kt versus 1,722 kt for ABARES, while September trend-plus-weather MAE was 1,633 kt versus 1,099 kt. Nevertheless, observed growing-season weather reduced September model MAE from 2,087 to 1,633 kt relative to a state-trend-only comparator. A June 2022 pilot at four non-collocated BOM stations generally favoured NASA POWER over BARRA-R2, but geographic separation and differing day definitions prevent a national accuracy claim. We argue that the more productive research question is how water availability, rainfall timing, atmospheric demand and exposure to damaging conditions explain yield variation, and whether probabilistic seasonal outlooks improve decisions under uncertainty. A separate prospective forecast-verification and decision-value study is proposed, not claimed as completed.
+
+**Keywords:** Australian wheat; agricultural climatology; rainfall timing; yield variability; ABARES; NASA POWER; seasonal climate forecasts; decision value.
+
+## Introduction
+
+Australian rainfed wheat production reflects interactions between planted and harvested area, water-limited yield potential, soil moisture carry-over, rainfall timing, evaporative demand, crop phenology, heat and frost, management, and technology. A forecast error in production is not equivalent to an error in climate prediction. This study initially sought to replicate or improve ABARES wheat forecasts, but the evidence motivates a shift toward explanatory agricultural climatology and decision-relevant seasonal climate forecast verification.
+
+Recent Australian research identifies plant-available water at sowing and early-season rainfall as important determinants of water-limited wheat yield [@chen2026], while analyses of National Variety Trials highlight rainfall relative to potential evapotranspiration as a strong yield determinant [@barrettlennard2024]. These results motivate process-oriented variables beyond calendar rainfall totals.
+
+## Data and methods
+
+### Agricultural forecasts and outcomes
+
+Original ABARES forecast-vintage records for wheat were matched by state and crop year to mature realised outcomes, preserving source and maturity metadata. Five principal wheat-producing states were analysed. The matched forecast comparison includes 21 state-year records across June, September, December and following-March stages; state coverage varies by year. The historical outcome training pool contains 171 distinct state-year outcomes spanning 1990–2024, represented at four analogue forecast stages (684 rows).
+
+### Meteorology and growing-area exposure
+
+NASA POWER daily rainfall, Tmax and Tmin were acquired for 979 wheat-area-weighted grid cells from 1 January 1990 through 20 November 2026 (13,190,067 cell-days, with no missing values for these three variables). Weights represent a fixed retrospective wheat geography, not a historical sequence of planting maps. Weather features used an assumed seven-day publication lag and as-of-date windows. The 1990–2019 climatology precedes the evaluated ABARES vintages, but the underlying meteorological analysis is retrospective, not a frozen real-time weather vintage.
+
+### Error decomposition and retrospective benchmarks
+
+Production forecast error was decomposed symmetrically:
+
+$$
+P_f-P_r = \frac{(A_f-A_r)(Y_f+Y_r)}{2} + \frac{(Y_f-Y_r)(A_f+A_r)}{2}.
+$$
+
+This identity is exact when production equals area multiplied by yield. Independent yield models used state means, state-specific linear time trends, and parsimonious rainfall/temperature predictors. Rolling-origin fitting excluded the target crop year and used a two-year historical crop-year gap. This gap does not fully reconstruct which revised outcome estimates were operationally available at each issue date.
+
+## Results
+
+### ABARES forecasts converge toward mature production
+
+| Forecast stage | Matched observations | MAE (kt) | RMSE (kt) |
+|:--|--:|--:|--:|
+| June | 21 | 1,722 | 2,244 |
+| September | 21 | 1,099 | 1,451 |
+| December | 21 | 524 | 719 |
+| Following March | 21 | 228 | 364 |
+
+: Matched-sample ABARES wheat production forecast accuracy. {#tbl-abares-accuracy}
+
+On the matched sample, June-to-March MAE fell by 86.8%. This describes forecast convergence, not the causal effect of newly observed weather. Forecast errors are correlated within crop years and states.
+
+### Yield errors dominate the June decomposition
+
+The decomposition identity residual was below $2\times10^{-12}$ kt. Across NSW, QLD, SA, VIC and WA, the mean yield contribution to the June production error was negative and larger in mean absolute magnitude than the corresponding area contribution. Mean absolute yield-to-area contribution ratios were approximately 4.5, 1.9, 5.8, 7.7 and 8.0, respectively. This motivates analysing yield processes, but does not imply that weather alone explains the yield errors.
+
+### Independent models remain less accurate
+
+| Stage and model | N | MAE (kt) | Bias (kt) |
+|:--|--:|--:|--:|
+| June ABARES | 21 | 1,722 | -1,458 |
+| June state trend | 21 | 2,099 | -1,810 |
+| June trend + weather | 21 | 2,086 | -1,834 |
+| September ABARES | 21 | 1,099 | -864 |
+| September state trend | 21 | 2,087 | -1,799 |
+| September trend + weather | 21 | 1,633 | -1,488 |
+
+: Retrospective independent model comparison with ABARES on matched state-years. {#tbl-model-benchmark}
+
+In September, adding observed weather reduced independent model MAE by 21.7% relative to the state-trend model, but still left MAE 48.5% above ABARES. This exploratory model development was informed by repeated inspection of the same small evaluation sample and cannot be treated as confirmatory evidence of operational skill.
+
+### Reanalysis comparison is preliminary
+
+At four regional BOM stations in June 2022, NASA POWER had lower Tmax/Tmin MAE in seven of eight station-variable comparisons, and lower expanded-sample rainfall MAE in four of four comparisons. However, station-to-requested-cell distances were 16.1–72.0 km; strict-quality rainfall had no accepted observations, and the expanded rainfall sample included quality-N values. BOM rainfall measurement days, BARRA UTC days and NASA local-solar days were not harmonised. These results support retaining NASA POWER as the working baseline, not declaring it nationally superior to BARRA-R2.
+
+## Explaining crop variability: a research agenda
+
+### Water at sowing and seasonal distribution
+
+Total April–October rainfall is an incomplete proxy for crop water supply. Antecedent soil moisture, effective rainfall after infiltration and runoff, and whether rain arrives before establishment, during stem elongation or grain filling may matter more. Compare cumulative rainfall with an antecedent-water index and within-season timing indices. A first empirical test should relate detrended state yield anomalies to pre-sowing and early-season rainfall separately, rather than assuming equal response to each millimetre throughout the season.
+
+### Atmospheric demand and water-use efficiency
+
+Potential evapotranspiration (PET) and vapour-pressure deficit mediate how far rainfall supports growth. A rainfall/PET aridity index and a simple bucket water-balance model could help explain why similar rainfall totals produce different yields. These indices should be compared with rainfall-only models using consistent spatial weights and transparent uncertainty estimates [@barrettlennard2024].
+
+### Temperature, heat and frost
+
+Mean temperature masks threshold exposures. Heat around flowering and grain filling, frost near sensitive developmental stages, and warm nights can have nonlinear effects. Phenology-aligned exposure is preferable to annual counts. Without sowing-date and phenology data, calendar-based exposure remains a proxy and should be described as such.
+
+### Area, technology and management
+
+Harvested area changes, cultivars, sowing date, fertiliser, soil constraints, disease, and evolving management can confound weather-yield relationships. State trends are only a crude proxy; yield anomalies should be analysed relative to state-specific technological baselines. Where feasible, distinguish realised area changes from yield changes and assess whether results are sensitive to trend specification.
+
+### Spatial heterogeneity
+
+Wheat-area-weighted state means conceal local drought, soil and rainfall contrasts. Distributional exposures, such as the fraction of wheat area below a rainfall percentile, may explain production variation better than statewide averages. Fixed 2022–23 wheat weights should be acknowledged as a retrospective representation of historical exposure.
+
+## Could seasonal climate forecasts help farmers?
+
+This is feasible, but is a **distinct study**, not an outcome of the present analysis. The Bureau operates ACCESS-S seasonal prediction and provides retrospective forecast data and archived outlooks. ACCESS-S2 has issued operational seasonal outlooks since October 2021 and has a hindcast archive extending more than 30 years [@bomaccess]. Operational archives and model hindcasts must be kept distinct because a retrospectively rerun system does not recreate the information and model version farmers actually saw.
+
+### Proposed verification experiment
+
+Select decision dates, for example March/April before sowing and June/July in season, and target horizons such as April–June, June–August and August–October. Retrieve **issue-date-stamped** probabilities of above-median rainfall, ideally gridded and archived, plus temperature and dry-spell products if available [@bomarchive]. Match each issued forecast to subsequent independent rainfall observations over the same spatial mask and valid period. Compare against an appropriately defined climatological probability using Brier score and Brier skill score; examine reliability, discrimination and uncertainty by state and lead. Use hindcasts only as a separately labelled potential-predictability experiment.
+
+### Decision value, not just meteorological skill
+
+Define a small set of realistic decisions with agronomic collaborators: sowing-window timing, crop variety/maturity choice, nitrogen top-dressing, and conservative versus aggressive input spending. Specify action costs, yields and downside risks **before** inspecting forecast outcomes. Evaluate forecast-informed decisions against climatology-only and perfect-information reference strategies using expected profit, regret and downside risk. A forecast can be statistically skilful yet have little decision value, or provide value only for particular risk thresholds. A seasonal rainfall probability is not a prediction of field-level yield or an individual rainfall event.
+
+### Feasibility and dependencies
+
+A narrow historical outlook verification is of **moderate difficulty** if machine-readable probabilities from forecasts actually issued at the time can be obtained. Manual extraction from archived maps is more labour-intensive and can introduce interpretation errors. A genuine farm decision-value study is substantially harder because it requires crop/soil context, realistic actions, costs and ideally farm-level data. Start with one state, one issue month, one rainfall target and one binary decision, then extend only if verification and data quality are sound.
+
+## Limitations and conclusions
+
+The matched ABARES sample is small and non-independent; mature outcomes may reflect retrospective revisions; meteorological and crop-area data are retrospective; historical September analogue dates differ from actual forecast dates; reanalysis validation spans only June 2022 at four non-collocated stations; and forecast-model exploration has used an already inspected evaluation set. No causal attribution or operational forecasting superiority is established.
+
+The strongest supported conclusion is that yield variation, rather than area error alone, is central to early production forecast uncertainty. Observed growing-season weather contains explanatory information, but a simple independent model does not outperform ABARES. The next paper-quality contribution should quantify water availability and timing in relation to yield anomalies and independently verify the value of historical seasonal climate outlooks for explicit agricultural decisions.
+
+## Data provenance and reproducibility
+
+The numerical summaries are reproduced from the project's R console results and associated scripts 01–12: the ABARES forecast-vintage ledger, realised-outcome maturity and revision audits, NASA POWER daily archive, fixed wheat-cell weights, BARRA-R2 pilots, BOM station observations, and rolling-origin benchmarks. Full source datasets were not available in the manuscript drafting environment. Tables above are frozen reported results, not live recomputations. Before submission, render reproducible state-year figures and uncertainty intervals, verify original ABARES report citations and station metadata, reconstruct forecast-vintage availability where possible, and pre-register the seasonal outlook verification design.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
