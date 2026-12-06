@@ -215,7 +215,10 @@ window_bounds <- function(crop_start, name) {
 
 build_window <- function(issue, state, crop_start, name) {
   bounds <- window_bounds(crop_start, name)
-  available_through <- issue - weather_publication_lag_days
+  available_through <- min(
+    issue - weather_publication_lag_days,
+    max(state_daily$date)
+  )
   end <- min(bounds[2], available_through)
   scheduled_days <- as.integer(bounds[2] - bounds[1]) + 1L
   observed_days_possible <- max(0L, as.integer(end - bounds[1]) + 1L)
