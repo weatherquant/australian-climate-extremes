@@ -1,0 +1,188 @@
+---
+title: "Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?"
+subtitle: "A limited probabilistic verification of retrospective ACCESS-S2 hindcasts"
+author: "Jason West"
+date: "2026-12-07"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+  docx:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: access_s2_verification_references.bib
+---
+
+## Abstract {.unnumbered}
+
+Seasonal rainfall outlooks are frequently discussed as inputs to agricultural decisions, yet probabilistic forecast skill and realised farm decision value are distinct propositions. We evaluated retrospective, calibrated ACCESS-S2 March rainfall hindcasts for April–June during 2010–2018 across wheat-production-weighted regions of New South Wales, Queensland, South Australia, Victoria and Western Australia. Each state-year forecast comprised a 27-member lagged ensemble. Forecasts and NASA POWER observations were aggregated over a common, fixed, state-specific wheat-production mask and compared with empirical climatological distributions constructed from preceding seasons. Continuous ranked probability score (CRPS) skill ranged from −12.1% in Victoria to +11.2% in Western Australia; the equal-state descriptive aggregate was −0.7% (95% year-cluster bootstrap interval −23.3% to +22.2%). All state-specific CRPS intervals included zero. Lower-quintile Brier skill estimates were mixed and based on only one to four events per state. A complementary kernel-density log-score comparison changed sign at the aggregate level across prespecified bandwidths. **Consistent positive probabilistic skill was not established in this limited evaluation.** Retrospective hindcast calibration independence remains unverified, and these forecasts do not represent a documented archive of outlooks actually received by producers. No realised agricultural decision value was evaluated. The findings demonstrate the importance of reporting uncertain or negative verification results without conflating potential predictability, operational forecast skill and decision value.
+
+**Keywords:** ACCESS-S2; wheat; seasonal rainfall; probabilistic verification; CRPS; Brier score; prequential climatology; agricultural decision value.
+
+## Introduction
+
+Australian dryland wheat production is exposed to large variations in rainfall timing, antecedent soil water, evaporative demand and crop development. Seasonal climate outlooks might inform sowing, input expenditure or risk management, but their usefulness depends on whether probabilistic information is sufficiently reliable and relevant to a decision's costs and consequences. The existence of occasional skilful forecasts is not itself evidence of consistent skill or economic benefit.
+
+This study asks a deliberately narrower question: **Do calibrated ACCESS-S2 retrospective March hindcasts improve probabilistic prediction of April–June rainfall over Australian wheat-growing areas relative to an empirical climatological reference?** We examine the full rainfall distribution and a lower-quintile event, and quantify sensitivity to verification years and predictive-density estimation. The distinction between proper predictive scoring and retrospective inference is informed by West's published Bayesian verification work [@west2026]; the current study does not reproduce its full Bayesian hierarchical or extreme-tail methodology.
+
+## Data and methods
+
+### Forecasts and valid periods
+
+The NCI ACCESS-S2 archive [@accesss2] provided calibrated monthly precipitation hindcasts (`pr`, mm day^-1^). For each 1 March reference date, the lagged seasonal ensemble was reconstructed using 21–28 February and 1 March initialisations, with members `e01`, `e02` and `e03` at each initialisation (27 members). The forecast-valid April, May and June months were selected using NetCDF time coordinates, not fixed lead indices. Monthly mean precipitation rates were multiplied by the actual number of days in each month, then summed to April–June totals.
+
+The experiment covers 2010–2018, giving nine forecast origins per state. These are **retrospective hindcasts**, not an archive of historical operational outlooks supplied to agricultural producers. The degree to which calibration was performed independently of the verification years has not been established.
+
+### Wheat-production geography and verification observations
+
+The analysis uses five state-specific wheat-production masks based on the project's retrospective wheat-area weights. Cells lacking valid ACCESS-S2 rainfall in a prespecified reference forecast were excluded, and the remaining weights were renormalised once per state. The same fixed masks were applied to every forecast ensemble member, to NASA POWER observed April–June rainfall, and to the historical climatological reference. Later members were required to have complete rainfall on the frozen eligible cells; no member-specific spatial renormalisation was allowed.
+
+| State | Original wheat-area weight retained |
+|:--|--:|
+| NSW | 99.9993% |
+| QLD | 99.9274% |
+| SA | 92.6630% |
+| VIC | 99.8815% |
+| WA | 98.8445% |
+
+: Coverage of the fixed ACCESS-S2-compatible wheat-production masks. {#tbl-mask}
+
+The excluded 7.34% of SA wheat-area weight is a material spatial limitation. Fixed retrospective wheat weights are not historical annual planting maps. NASA POWER is a retrospective meteorological analysis, not an independent real-time observation archive.
+
+### Climatological reference and scores
+
+For each state-year, the reference distribution comprised April–June wheat-weighted rainfall totals from all available preceding seasons beginning in 1990, requiring at least 20 years. No verifying-year rainfall entered the climatological reference. The 27 ACCESS-S2 member totals were scored against the same verifying outcome.
+
+CRPS was the primary proper score, with lower values better. Aggregate skill was calculated from the ratio of mean scores:
+
+$$
+\mathrm{CRPSS}=1-\frac{\overline{\mathrm{CRPS}}_{\mathrm{ACCESS}}}{\overline{\mathrm{CRPS}}_{\mathrm{climatology}}}.
+$$
+
+For lower-quintile rainfall, the event threshold was calculated separately from each preceding climatological sample. The empirical forecast event probability was the fraction of the 27 ensemble members below the threshold; the reference event probability was 0.2. Brier skill used the analogous ratio of mean Brier scores.
+
+### Uncertainty and robustness
+
+Uncertainty was assessed using 20,000 percentile bootstrap resamples of complete forecast years. For the equal-state aggregate, all five states were resampled together within each selected year, retaining cross-state dependence. State-level estimates were also assessed by leaving out one forecast year at a time. With only nine years, these intervals are descriptive and should not be treated as decisive significance tests. The national aggregate gives equal representation to states; it is not production-weighted and the 45 state-year outcomes are not independent seasons.
+
+### Complementary log-score sensitivity
+
+To provide a limited alternative view inspired by predictive verification, continuous densities were estimated separately from the 27-member ensemble and each pre-issue climatological sample using Gaussian kernel density estimates reflected at zero. Four prespecified bandwidth multipliers (0.75, 1, 1.5 and 2) were examined. The log predictive density difference was defined as
+
+$$
+\Delta\log f_{s,t}=\log\widehat f_{\mathrm{ACCESS},s,t}(y_{s,t})-\log\widehat f_{\mathrm{clim},s,t}(y_{s,t}).
+$$
+
+Positive values favour ACCESS-S2. These are **kernel-density predictive comparisons**, not fitted Bayesian posterior predictive densities. Their accumulated differences are not automatically Bayes factors. No calibration parameters were estimated using the nine verification outcomes.
+
+## Results
+
+### Regional CRPS performance
+
+| State | ACCESS-S2 mean CRPS (mm) | Climatology mean CRPS (mm) | CRPS skill | 95% bootstrap interval |
+|:--|--:|--:|--:|:--|
+| NSW | 21.34 | 22.07 | +3.3% | −25.7% to +32.0% |
+| QLD | 24.36 | 23.25 | −4.8% | −44.6% to +22.7% |
+| SA | 25.37 | 24.87 | −2.0% | −40.9% to +22.2% |
+| VIC | 17.09 | 15.24 | −12.1% | −44.2% to +10.0% |
+| WA | 15.66 | 17.63 | +11.2% | −22.3% to +36.3% |
+| **Equal-state descriptive aggregate** | | | **−0.7%** | **−23.3% to +22.2%** |
+
+: CRPS performance for nine March hindcast origins (2010–2018) per state. All state intervals include zero. {#tbl-crps}
+
+**No state demonstrated a robust positive CRPS advantage under this limited uncertainty assessment.** The largest positive point estimate occurred in WA and the most negative in VIC. The equal-state aggregate was essentially neutral. Positive point estimates must not be presented as evidence of realised operational skill.
+
+![Regional CRPS skill and year-cluster bootstrap intervals.](figures/access_s2_regional_final_figure_1.png){#fig-regional-crps}
+
+### Dry-season event verification
+
+| State | Lower-quintile Brier skill | 95% bootstrap interval | Observed lower-quintile events |
+|:--|--:|:--|--:|
+| NSW | +25.4% | −99.3% to +71.6% | 2 |
+| QLD | +19.1% | −17.3% to +43.6% | 4 |
+| SA | +1.2% | −154.9% to +41.0% | 2 |
+| VIC | −45.9% | −146.9% to −1.7% | 1 |
+| WA | +33.4% | +0.2% to +66.7% | 2 |
+| **Equal-state descriptive aggregate** | **+12.2%** | **−33.6% to +43.0%** | **11 state-events** |
+
+: Lower-quintile rainfall event verification. Events are spatially dependent within years. {#tbl-brier}
+
+The event results are mixed. Although the WA interval is narrowly positive and the VIC interval negative, event counts are extremely small and percentile intervals are unstable in such samples. Neither result establishes general drought-warning reliability. In particular, 11 state-events across five regions do not provide 11 independent drought episodes.
+
+![Lower-quintile Brier skill and descriptive uncertainty.](figures/access_s2_regional_final_figure_4.png){#fig-brier}
+
+### Interannual variability and influential seasons
+
+Annual skill varied considerably. In the original single-location WA pilot, 2017 produced a large positive CRPS improvement and 2010 a substantial negative contribution. The regional analysis likewise requires interpretation at the forecast-year level, not as 45 independent observations. The leave-one-year-out analysis was therefore designed to omit each year simultaneously from all five states.
+
+![Paired annual CRPS differences by state.](figures/access_s2_regional_final_figure_2.png){#fig-annual}
+
+![Equal-state aggregate leave-one-year-out sensitivity.](figures/access_s2_regional_final_figure_3.png){#fig-loo}
+
+### Predictive log-score sensitivity
+
+| KDE bandwidth multiplier | Equal-state mean log-density gain | Direction |
+|--:|--:|:--|
+| 0.75 | +0.1823 | ACCESS-S2 favoured |
+| 1.00 | +0.0910 | ACCESS-S2 favoured |
+| 1.50 | +0.0072 | Approximately neutral |
+| 2.00 | −0.0308 | Climatology favoured |
+
+: Sensitivity of predictive log-density differences to prespecified KDE bandwidth. {#tbl-logscore}
+
+The aggregate log-score comparison changed sign with bandwidth. At multiplier 1, WA and SA had positive mean log-density gains, yet each favoured ACCESS-S2 in only four of nine years. The SA estimate changed from +0.650 at multiplier 0.75 to −0.055 at multiplier 2. These results **do not supply robust independent confirmation of forecast superiority**.
+
+![Regional log-score sensitivity to bandwidth.](figures/access_s2_regional_log_score_figure_1.png){#fig-logscore}
+
+![Accumulated log-density differences at the default bandwidth.](figures/access_s2_regional_log_score_figure_2.png){#fig-logcum}
+
+## Discussion
+
+### What has, and has not, been demonstrated
+
+The principal result is negative in the evidential sense: **consistent positive probabilistic skill was not established** for these retrospective seasonal rainfall hindcasts over the five wheat-growing regions and nine years studied. The equal-state CRPS point estimate was −0.7%, with a wide interval spanning substantial positive and negative skill. Three states had negative CRPS point estimates; all state intervals included zero. The event-based results and log-score sensitivity were heterogeneous and fragile.
+
+This does **not** establish that seasonal forecasting systems are intrinsically without skill. The study is restricted to one issue month, one three-month rainfall target, nine forecast years, fixed retrospective wheat geography, one observation product and one hindcast archive. It is particularly vulnerable to sampling variability associated with individual climate seasons.
+
+### Relation to Bayesian predictive verification
+
+The design adopts the core predictive-verification principles of comparing full predictive distributions, using proper scores, preserving the temporal order of reference information, and examining accumulated predictive performance. The supplementary log-density analysis was intentionally limited and does not reproduce the hierarchical posterior, Information–Noise or ETGS components of West's published framework. These methods may be useful in a longer and better-supported experiment, but adding them here would risk overinterpreting the small sample.
+
+### Agricultural decisions are not verified by rainfall skill alone
+
+A forecast could be valuable if it materially changes the probability of a damaging dry season at a relevant decision point. Conversely, modest or even positive aggregate CRPS skill does not establish a benefit to sowing dates, cultivar selection, nitrogen management or gross margins. Such claims require issue-date-archived operational forecasts, realistic choices and cost-loss or crop-model experiments. **No such decision-value experiment was conducted here.** The ACCESS-S2 hindcasts cannot be assumed to reproduce forecasts actually available to farmers in 2010–2018.
+
+### Principal limitations
+
+1. **Short verification period:** only nine annual forecast origins, with strong interannual and cross-state dependence.
+2. **Calibration independence unresolved:** the calibrated ACCESS-S2 hindcast processing may have used information from the verifying years. Strict out-of-sample interpretation cannot be guaranteed.
+3. **Retrospective rather than operational forecasts:** historical farmer-facing availability and product versions were not reconstructed.
+4. **Retrospective meteorological verification:** NASA POWER is an analysed weather product, not an independent archive of issued observations.
+5. **Fixed wheat geography:** production-area weights were held constant, and SA excluded 7.34% of original wheat-area weight to maintain a common valid forecast mask.
+6. **Sparse extremes:** lower-quintile events were too few for reliable tail calibration or discrimination inference.
+7. **Density-estimation sensitivity:** supplementary log scores depended materially on kernel bandwidth and were not posterior Bayes factors.
+8. **No farm outcomes:** the analysis does not estimate avoided losses, profits, regret or actual producer behaviour.
+
+## Conclusions
+
+Across the five principal Australian wheat-producing states during 2010–2018, calibrated ACCESS-S2 retrospective March hindcasts did **not demonstrate consistent probabilistic skill** for April–June rainfall relative to rolling empirical climatology. Regional CRPS skill estimates ranged from −12.1% to +11.2%, and the equal-state estimate was −0.7% (95% bootstrap interval −23.3% to +22.2%). Lower-quintile Brier skill estimates were mixed and based on few events. Complementary log-score differences were sensitive to density-estimation assumptions. Isolated successful seasons and favourable regional point estimates do not establish systematic skill. Furthermore, neither operational forecast performance nor realised agricultural decision value was assessed.
+
+The defensible conclusion is **insufficient evidence for a reliable predictive advantage in this limited experiment**, not proof of no possible seasonal forecast value. A future study would need independently calibrated, issue-date-archived forecasts, a longer verification record and explicitly modelled agricultural decisions. The present work provides a reproducible negative-or-inconclusive result that should be reported transparently rather than optimised away.
+
+## Reproducibility and data provenance
+
+Results reported here were transcribed from completed R scripts 13–21 and the user-supplied console outputs. The regional fixed-mask scores originate from `19_build_regional_access_s2_agricultural_verification.R`; year-cluster uncertainty and robustness from script 20; log-score sensitivity from script 21. The six figures are expected at the paths used by those scripts. The full datasets were not available in this manuscript-generation environment, so numerical tables are frozen results, not live calculations. Before submission, verify all figures and source metadata, document ACCESS-S2 calibration cross-validation, and supply an appropriate citation to West's QJRMS article (DOI 10.1002/qj.70358).
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
