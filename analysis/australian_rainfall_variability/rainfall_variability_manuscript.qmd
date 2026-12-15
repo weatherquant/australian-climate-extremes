@@ -1,0 +1,75 @@
+---
+title: "Changing Means, Uncertain Variability"
+subtitle: "A Bayesian assessment of Australian regional seasonal rainfall, 1981–2018"
+author: "Jason West"
+format:
+  html:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+*Working paper.* This study examines fixed exploratory Australian regions and retrospective AGCD rainfall analyses. Its Bayesian findings are conditional on the distributional models, priors and observation period.
+
+# Abstract
+
+We examine whether interannual variability of Australian seasonal rainfall changed independently of its mean over 1981–2018. Monthly Australian Gridded Climate Data (AGCD) rainfall was aggregated into four fixed exploratory regions and four meteorological seasons. Bayesian Gamma distributional models allowed the mean and shape parameter to vary separately with time. Across 16 region–season series, no 95% posterior credible interval for the change in coefficient of variation excluded zero. Mean rainfall showed clearer evidence of change in selected cases. For southwestern Western Australian winter rainfall, the Gamma model estimated a median mean decline of 18.5% (95% credible interval −33.1% to −0.8%); the Australia-wide summer mean was estimated to increase by 36.0% (+1.8% to +77.3%). Corrected sensitivity fits with Gamma and lognormal likelihoods and three trend-prior widths yielded broadly similar median mean changes in these two cases, while estimates of relative variability remained imprecise and more distribution-sensitive. The findings do not establish stationary rainfall variability; rather, they show that changes in relative dispersion are less well resolved than some mean changes in the available 37–38-year record. The results are exploratory pending observational-homogeneity, regional-boundary, serial-dependence and predictive-adequacy assessment.
+
+# Introduction
+
+Changes in average rainfall do not necessarily imply changes in year-to-year variability. Conversely, a stable mean can conceal changes in the probability of unusually dry or wet seasons. We distinguish changes in mean, absolute standard deviation and coefficient of variation using distributional Bayesian models rather than arbitrary early–late period splits.
+
+# Data and regional design
+
+The study uses AGCD monthly precipitation totals (mm) for 1981–2018. Four fixed regions were selected using bounding boxes clipped to Australian land-cell centres: Southwest WA, Southeast Australia, Eastern Australia and Australia-wide land. Regional averages use approximately area-proportional cosine-latitude weights. Eastern and southeastern regions overlap, so their results are not independent. DJF covers 1982–2018 (37 seasons), and MAM, JJA and SON cover 1981–2018 (38 seasons). The regional masks are exploratory and do not account exactly for coastal partial-cell areas.
+
+# Statistical methods
+
+For each region and season, let $Y_t$ denote the positive seasonal rainfall total. Under the Gamma mean–shape model,
+
+$$Y_t\sim\mathrm{Gamma}(k_t,\mu_t/k_t),\qquad \log\mu_t=a+bt,\qquad\log k_t=c+\delta t.$$
+
+Time is centred and scaled so its endpoints correspond to the first and last verifying seasons. The standard deviation is $\mu_t/\sqrt{k_t}$ and the coefficient of variation is $1/\sqrt{k_t}$. Thus the shape slope has the opposite sign from a change in relative variability. Four specifications (constant/changing mean crossed with constant/changing shape) were fitted to each series using three-chain Metropolis–Hastings MCMC, and compared exploratorily by WAIC. The full model M3 is used for the primary posterior summaries, with posterior intervals interpreted conditional on the likelihood and priors. WAIC rankings do not constitute blocked predictive validation.
+
+A corrected sensitivity exercise for four focal series compared Gamma and lognormal likelihoods with strong (0.25), baseline (0.5) and weak (1.0) standard deviations on time slopes. All 24 corrected fits passed prespecified MCMC and MAP-consistency checks. Earlier script 05 fits were invalid and are excluded.
+
+# Results
+
+## Observed regional series
+
+![Regional seasonal rainfall series](../../figures/australian_rainfall_variability/06_regional_seasonal_series.png){fig-alt="Sixteen fixed-region seasonal rainfall time series from 1981 to 2018"}
+
+## Posterior changes in mean and variability
+
+![Gamma M3 posterior estimates](../../figures/australian_rainfall_variability/06_gamma_m3_posterior_forest.png){fig-alt="Posterior medians and 95 percent intervals for mean, coefficient of variation and standard deviation changes"}
+
+No region–season coefficient-of-variation interval excluded zero in the initial Gamma M3 fits. This is uncertainty about the direction of change, **not** proof of constant variability.
+
+![Relative variability heatmap](../../figures/australian_rainfall_variability/06_cv_change_heatmap.png){fig-alt="Regional seasonal coefficient-of-variation change estimates, each marked uncertain"}
+
+Southwest WA winter mean rainfall showed a median decline of 18.5% (95% credible interval −33.1% to −0.8%) in the all-region Gamma M3 analysis. Australia-wide summer mean rainfall showed a median increase of 36.0% (+1.8% to +77.3%). These are fitted endpoint differences, not observed first-year versus last-year rainfall comparisons.
+
+## Distribution and prior sensitivity
+
+![Likelihood and prior sensitivity](../../figures/australian_rainfall_variability/06_distribution_prior_sensitivity.png){fig-alt="Gamma and lognormal posterior estimates under three trend prior widths"}
+
+Across six corrected specifications for southwestern WA winter, median mean changes ranged approximately from −16.9% to −19.1%. Across the Australia-wide summer specifications, median mean changes ranged approximately from +29.0% to +35.3%. Several individual 95% intervals crossed zero. Relative variability estimates were substantially less precise, especially under lognormal models with weak dispersion-trend priors.
+
+## Temporal dependence and influential years
+
+The accompanying script 06 computes lag-one correlations of log rainfall and fitted residuals, and leave-one-year-out ordinary least-squares slope ranges. These are **diagnostics**, not independent Bayesian trend confirmations. Their numerical results should be incorporated here after reviewing the generated `06_temporal_and_influence_diagnostics.csv` table.
+
+# Discussion
+
+Mean rainfall changes in selected regional seasons are more clearly resolved than changes in relative dispersion. The regional averaging may obscure local extremes, and the 37–38-year record provides limited information on gradual variance changes. Model choice and priors materially affect the upper credible bounds for changes in coefficient of variation. A posterior interval spanning zero is not evidence for invariance.
+
+# Conclusions
+
+In the selected regional AGCD series, Bayesian Gamma distributional models suggest changes in mean seasonal rainfall in some regions, but do not establish widespread increases or decreases in relative interannual rainfall variability. Corrected Gamma and lognormal sensitivity analyses support the direction and approximate magnitude of two focal mean-change estimates, while variability changes remain poorly constrained. The distinction between changes in mean rainfall, absolute standard deviation and coefficient of variation is central to interpreting Australian rainfall risk.
+
+# Reproducibility
+
+All computations use local AGCD data and scripts under `R/australian_rainfall_variability/`. Figures and summary tables are generated by `06_finalise_rainfall_variability_results.R`. The complete original data, masks, model fits, prior settings and posterior diagnostics should be archived with code provenance. This manuscript is a working-paper draft; bibliography and independent observational checks must be completed before formal journal submission.
