@@ -1,0 +1,207 @@
+---
+title: "Where and When Are Australian Seasonal Rainfall Hindcasts Skilful?"
+subtitle: "Spatial verification of raw ACCESS-S2 rainfall hindcasts against prequential AGCD climatology"
+author: "Jason West"
+date: "2026-12-15"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    fig-cap-location: bottom
+  pdf:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: access_s2_references.bib
+---
+
+*Scope note:* This study evaluates retrospective raw ACCESS-S2
+seasonal rainfall hindcasts rather than calibrated operational
+forecasts. The analysis uses an exploratory Australian land mask,
+with remaining methodological sensitivities discussed below.
+
+# Abstract
+
+We evaluated the probabilistic performance of retrospective raw ACCESS-S2 seasonal rainfall hindcasts over Australia against an expanding, prequential climatological reference derived from Australian Gridded Climate Data (AGCD) monthly rainfall. Four forecast origins were examined: February for March–May, May for June–August, August for September–November, and November for December–February. Verification covered 1996–2018, except November-origin hindcasts, for which the last verifying season was December 2017–February 2018. Twenty-seven ensemble members were evaluated at 1,438 predominantly land-covered cells on the native raw-model grid. Aggregate continuous ranked probability skill scores (CRPSS) were −1.09%, −4.13%, +5.60%, and +2.07%, respectively. Year-bootstrap 95% intervals included zero in all four seasons. Approximate simultaneous spatial intervals identified 3, 34, 3, and 9 cell-season cases favouring climatology, versus 0, 0, 0, and 1 favouring ACCESS-S2; the vast majority remained uncertain. Above-median rainfall Brier skill scores were −0.95%, −0.72%, +4.32%, and −0.69%. Exploratory analyses of observed ENSO, IOD, and SAM indices found weak main-effect relationships, while some pairwise interactions improved retrospective prediction of annual skill variation, particularly ENSO × SAM; these improvements were not independently established after model selection and multiplicity considerations. Overall, the configurations examined did not demonstrate a robust aggregate advantage over prequential climatology. These findings concern raw hindcasts and must not be generalised to calibrated operational seasonal outlooks.
+
+**Keywords:** ACCESS-S2; seasonal rainfall; probabilistic verification; CRPS; AGCD; ENSO; Indian Ocean Dipole; Southern Annular Mode; Australia
+
+# Introduction
+
+Seasonal rainfall forecasts are useful only to the extent that their probability distributions improve decisions relative to a transparent reference. Skill may vary geographically, seasonally, and with large-scale climate conditions. A national average can conceal regional deficiencies, while isolated positive hindcast cases can overstate performance. This study therefore evaluates raw ACCESS-S2 rainfall hindcasts using proper probabilistic scores, explicit spatial support, and uncertainty across verification years. A secondary question is whether observed ENSO, Indian Ocean Dipole (IOD), and Southern Annular Mode (SAM) conditions, individually or in interaction, help explain variation in forecast performance.
+
+
+The ACCESS-S2 prediction system and its development are described by @wedd2022accesss2. The Bureau also documents the distinction between the underlying prediction system and its operational outlook products [@bom_accesss_model].
+
+We distinguish three propositions: (1) a raw ensemble may have a lower score than a climatological reference in a particular case; (2) that difference may persist over repeated hindcasts; and (3) a difference may be distinguishable from sampling variability. We also distinguish the predictability of climate drivers from the ability to translate those drivers into rainfall probabilities. The present study does **not** verify ACCESS-S2 forecasts of the drivers themselves.
+
+# Data and methods
+
+## Forecast and observational archives
+
+The raw ACCESS-S2 archive contains 4,104 validated monthly-rainfall member files for four forecast origins across 1981–2018 (38 years × 4 origins × 27 members). Each member was extracted as three monthly rainfall totals on the native 432 × 324 global model grid. Raw precipitation flux in kg m⁻² s⁻¹ was converted to monthly water-equivalent rainfall (mm) by multiplication by 86,400 seconds per day and the number of calendar days in the target month. Forecasts were **not** interpolated to the fine AGCD grid.
+
+The observational archive comprises 38 annual AGCD monthly rainfall NetCDF files for 1981–2018, originally on an 886 × 691 grid at approximately 0.05° resolution. Fine-grid observations were area-weighted onto the native model grid using a reusable sparse spatial overlap mapping. The exploratory Australian land mask was derived from Natural Earth 110m boundaries, with primary analysis restricted to model cells having at least 80% estimated land coverage. This yields 1,438 cells. Coastal sensitivity and observational-product differences must be assessed before submission.
+
+The development of high-quality Australian gridded climate analyses is described by @jones2009spatial. Subsequent enhancements to Australian gridded rainfall analysis are documented by @evans2020agcd.
+
+The direct monthly AGCD product was selected as the primary reference. An exploratory January 2000 comparison against summed calibrated daily AGCD found a land-masked mean absolute difference of 10.46 mm and RMSE of 21.53 mm; thus the products were not assumed interchangeable. This comparison does not establish which product is more accurate.
+
+## Forecast design and verifying seasons
+
+| Forecast origin | Verifying season | Verification years | Years |
+|---|---|---|---:|
+| February | March–May | 1996–2018 | 23 |
+| May | June–August | 1996–2018 | 23 |
+| August | September–November | 1996–2018 | 23 |
+| November | December–February | 1996–2017 origin years | 22 |
+
+Each seasonal ensemble consists of 27 raw members from nine lagged initialisation dates (the first of the origin month and the preceding eight dates, with three members per date). November 2018 was excluded from verification because its target period extends into 2019, outside the acquired AGCD archive.
+
+## Prequential climatology
+
+For a verifying origin year $t$, the empirical reference distribution at each grid cell uses seasonal AGCD totals from 1981 through $t-1$, excluding the verifying year and future observations. A minimum of 15 training years yields first verification in 1996. The reference sample therefore grows from 15 to as many as 37 preceding years. Its changing size is a methodological limitation, and sensitivity to fixed training periods remains to be assessed.
+
+## Scores
+
+For an ensemble $x_1,\ldots,x_m$ and observation $y$, empirical CRPS is
+
+$$
+\mathrm{CRPS}(F,y)=\frac{1}{m}\sum_{i=1}^{m}|x_i-y|-\frac{1}{2m^2}\sum_{i=1}^{m}\sum_{j=1}^{m}|x_i-x_j|.
+$$
+
+Lower CRPS is better. The aggregate skill score is computed as a **ratio of mean scores**, not a mean of individual skill ratios:
+
+$$
+\mathrm{CRPSS}=1-\frac{\overline{\mathrm{CRPS}}_{\mathrm{raw}}}{\overline{\mathrm{CRPS}}_{\mathrm{climatology}}}.
+$$
+
+Negative CRPSS indicates that the raw ensemble performed worse than climatology. Above-median rainfall events use the median of the preceding-year AGCD distribution at each cell. Forecast probabilities are the fractions of 27 members exceeding that threshold. Brier score is $(p-o)^2$, with $o\in\{0,1\}$; Brier skill is defined analogously relative to the empirical climatological probability.
+
+## Uncertainty and spatial multiplicity
+
+The primary uncertainty analysis resamples complete verification years, preserving within-year spatial dependence, using 2,000 bootstrap replicates. Sensitivity analyses employ circular moving blocks of two, three, and four years. Grid-cell differences are also classified using approximate max-$t$ simultaneous intervals within each season. Such classifications depend on bootstrap assumptions and should not be treated as definitive field-significance tests. Paired season comparisons use common years. Spatial cells are not independent replications.
+
+## Climate indices and interactions
+
+Observed HadISST Niño 3.4 anomalies, HadISST Dipole Mode Index (DMI), and the NOAA CPC Antarctic Oscillation (AAO) index (an EOF-based SAM proxy) were used. Pre-origin conditions were represented by the two complete calendar months preceding forecast origin; realised target-season indices were analysed separately. These historical index values may have been revised after forecast issuance.
+
+Exploratory models related **annual national CRPS improvement** (climatology minus raw ACCESS-S2, mm) to continuous ENSO, IOD, and SAM indices, and pairwise ENSO × IOD, ENSO × SAM, and IOD × SAM terms. Ridge-regularised models were compared with intercept-only and main-effects models. Initial leave-one-year-out comparisons were followed by forward-only expanding-window evaluation with 12 initial training years. Interaction candidates were informed by earlier analysis of the same dataset; hence the forward test is not fully independent of model selection. These models explain variation in hindcast verification scores; they do not forecast the climate drivers or improve the raw ACCESS-S2 rainfall distributions themselves.
+
+# Results
+
+## National CRPS skill
+
+| Target season | Mean raw CRPS (mm) | Mean climatology CRPS (mm) | CRPSS | Year-bootstrap 95% interval |
+|---|---:|---:|---:|---:|
+| March–May | 42.20 | 41.74 | **−1.09%** | −9.11% to +6.58% |
+| June–August | 21.20 | 20.36 | **−4.13%** | −13.11% to +4.32% |
+| September–November | 25.92 | 27.45 | **+5.60%** | −6.30% to +15.88% |
+| December–February | 63.16 | 64.50 | **+2.07%** | −8.24% to +10.46% |
+
+**No season demonstrated a statistically distinguishable national CRPSS advantage over climatology under the year-bootstrap analysis.** The largest negative point estimate was for June–August; the largest positive point estimate was for September–November. All six paired seasonal CRPSS comparison intervals included zero. Moving-block intervals likewise included zero for every season. Leave-one-year-out aggregate estimates remained negative for June–August (−6.56% to −2.58%) and positive for September–November (+0.39% to +6.92%), but these overlapping samples do not constitute independent significance evidence.
+
+## Spatial differences and uncertainty
+
+| Target season | Cells favouring climatology under approximate simultaneous intervals | Cells favouring raw ACCESS-S2 | Uncertain cells |
+|---|---:|---:|---:|
+| March–May | 3 | 0 | 1,435 |
+| June–August | **34** | 0 | 1,404 |
+| September–November | 3 | 0 | 1,435 |
+| December–February | 9 | 1 | 1,428 |
+
+The 49 climatology-favouring and one ACCESS-S2-favouring classifications are **cell-season occurrences**, not unique geographical locations. Most cells remain uncertain. The spatial evidence is therefore asymmetric but limited, with the largest concentration of apparent underperformance in June–August. Figure panels should show both the continuous score differences and the uncertainty classification; uncertain areas must not be described as having equal skill.
+
+```{r}
+#| label: fig-spatial-crps
+#| fig-cap: "Mean CRPS difference (climatology minus raw ACCESS-S2) for four target seasons. Red favours climatology, blue favours ACCESS-S2. Native-grid cells and exploratory coastline."
+#| fig-width: 10
+#| fig-height: 8
+files <- sprintf('../../figures/bom_seasonal_forecast_verification/bom_access_s2_origin%02d_mean_crps_difference_v1.png',c(2,5,8,11))
+if (all(file.exists(files))) {
+  knitr::include_graphics(files)
+} else {
+  cat('Insert the four script 30 CRPS-difference maps from the local figures directory.')
+}
+```
+
+```{r}
+#| label: fig-spatial-uncertainty
+#| fig-cap: "Approximate simultaneous spatial bootstrap classifications for each season: red favours climatology, blue favours raw ACCESS-S2, grey uncertain."
+#| fig-width: 10
+#| fig-height: 8
+files <- sprintf('../../figures/bom_seasonal_forecast_verification/bom_access_s2_origin%02d_spatial_uncertainty_v1.png',c(2,5,8,11))
+if (all(file.exists(files))) {
+  knitr::include_graphics(files)
+} else {
+  cat('Insert the four script 30 uncertainty maps from the local figures directory.')
+}
+```
+
+## Reliability, bias, and categorical performance
+
+| Target season | Mean ensemble-mean bias (mm) | Mean spread / ensemble-mean RMSE | Above-median Brier skill |
+|---|---:|---:|---:|
+| March–May | +2.45 | 0.81 | **−0.95%** |
+| June–August | **−8.88** | **0.63** | **−0.72%** |
+| September–November | −3.21 | 0.71 | **+4.32%** |
+| December–February | **+22.97** | 0.88 | **−0.69%** |
+
+June–August had the largest negative aggregate CRPSS and the lowest mean spread-to-error ratio. December–February showed the largest mean wet bias. Three of four seasons had negative above-median Brier skill point estimates, whereas September–November was positive. These Brier scores have **not yet been assigned year-block uncertainty intervals**. The ratio of average ensemble spread to ensemble-mean RMSE is descriptive and does not, on its own, demonstrate underdispersion or reliability. A reliability diagram is descriptive because cell-years are spatially and temporally dependent.
+
+```{r}
+#| label: fig-reliability
+#| fig-cap: "Pooled above-median rainfall probability reliability, using thresholds derived only from preceding AGCD years. Cell-years are dependent; interpret as descriptive."
+path <- '../../figures/bom_seasonal_forecast_verification/bom_access_s2_reliability_diagram_1996_2018.png'
+if (file.exists(path)) knitr::include_graphics(path) else cat('Insert script 33 historical reliability diagram.')
+```
+
+## Climate-regime associations and interactions
+
+For the March-origin experiment, field-wide circular-shift tests of observed January–February index associations gave p-values of 0.478 (ENSO), 1.000 (IOD), and 0.478 (SAM). No individual grid cell met the exploratory field-adjusted 5% criterion. The shift test has only 22 nonzero shifts and limited power; failure to reject is not evidence that drivers have no effect.
+
+In four-season national annual-score models, some pairwise interactions reduced retrospective held-out RMSE. In the stricter expanding-window evaluation, the most promising candidates were:
+
+| Forecast origin | Candidate interaction | Main-effects RMSE (mm) | Interaction RMSE (mm) | RMSE reduction |
+|---|---|---:|---:|---:|
+| May | IOD × SAM | 3.886 | 3.268 | 15.9% |
+| August | ENSO × SAM | 9.783 | 8.697 | 11.1% |
+| November | ENSO × SAM | 15.167 | 14.505 | 4.4% |
+
+The corresponding exploratory paired squared-loss-gain intervals were −0.09 to +10.84 mm², −2.45 to +56.53 mm², and +7.00 to +32.76 mm², respectively. The November interval excludes zero *without adjustment*, but only ten forward test years were available and 12 season-interaction combinations were examined. These findings are **hypothesis-generating**, not confirmed interaction effects. February's intercept-only model outperformed all tested climate-index models in forward evaluation, an important negative result.
+
+# Discussion
+
+The primary result is not that raw ACCESS-S2 is uniformly poor, but that none of the four evaluated seasonal configurations demonstrated a robust national probabilistic improvement over an expanding observational climatology. The negative June–August point estimate, low spread/error ratio, and local climatology-favouring cells deserve direct reporting. Positive September–November point estimates are also reported, but with their uncertainty. The observed seasonality of biases and differences between CRPS and Brier skill illustrate why a single verification measure is insufficient to characterise forecast quality.
+
+The interaction results are scientifically interesting because combinations of climate drivers may modify rainfall teleconnections even when individual indices have weak marginal associations. Nevertheless, the available 22–23 years per season are insufficient to establish robust interaction mechanisms after model selection, serial dependence, and multiplicity are considered. Moreover, an association between observed indices and forecast errors does not imply that ACCESS-S2 predicted the indices accurately.
+
+## Limitations and remaining checks
+
+1. **Raw versus operational forecasts:** Raw ACCESS-S2 hindcasts are retrospective and uncalibrated. Results cannot be attributed to the skill of calibrated operational Bureau seasonal outlooks.
+2. **Observational reference:** The direct monthly AGCD product differs nontrivially from summed calibrated daily AGCD in an exploratory comparison. Observational sensitivity remains to be quantified.
+3. **Coastline and support:** The Natural Earth 110m land mask is exploratory. A higher-resolution authoritative Australian coastline and 50%/80%/95% coverage sensitivity are needed for final coastal claims.
+4. **Climatology:** The expanding prequential reference has changing training sample size. Fixed-period or rolling-window sensitivity is needed.
+5. **Uncertainty:** Only 22–23 verification years are available; bootstrap and max-$t$ intervals rely on assumptions and spatial field-significance is not fully established.
+6. **Reliability:** Brier skill uncertainty, rank histograms, spread–error consistency and wet/dry event reliability should be completed before strong calibration claims.
+7. **Interactions:** Candidate selection and evaluation share the same historical sample; independent confirmation and index-definition sensitivity are pending.
+8. **Seasonal scope:** Four forecast origins and one three-month lead configuration per origin were examined, not all operational leads and products.
+
+Uncertainty in Australian gridded rainfall analyses, particularly in regions with sparse observational coverage, is discussed by @chua2022agcd.
+
+# Conclusions
+
+For the four raw ACCESS-S2 seasonal rainfall hindcast configurations examined over Australia, **no national CRPS skill score was statistically distinguishable from zero** relative to expanding prequential AGCD climatology. The largest negative point estimate occurred in June–August (−4.13%), while September–November had the largest positive estimate (+5.60%); both were uncertain. Spatial bootstrap classifications were predominantly uncertain, with more localised cases favouring climatology than favouring raw ACCESS-S2. Seasonal bias and above-median Brier-score diagnostics likewise showed no consistent advantage. Observed ENSO, IOD, and SAM interactions generated potentially useful exploratory hypotheses but did not establish a robust, independently validated mechanism for forecast performance. These findings support a cautious, explicit account of where raw hindcasts fail to demonstrate value, without extrapolating to calibrated operational outlooks.
+
+# Reproducibility and data availability
+
+The analysis was conducted in R using reproducible scripts under `R/bom_seasonal_forecast_verification/`. Scripts 11–14 prepared observations and the common grid; scripts 17 and 23–28 acquired and validated raw hindcasts; scripts 29–30 generated multiseason CRPS and uncertainty results; scripts 31–32 assessed climate-driver interactions; script 33 examined bias and above-median Brier scores. The local raw forecast archive comprises 4,104 compressed NetCDF files (approximately 6.3 GB), and the AGCD archive contains 38 annual files. Large raw files should remain outside Git; publication should link to code, metadata, checksums, original public data sources and derived tables, subject to data licence conditions.
+
+# References
+
+::: {#refs}
+:::
