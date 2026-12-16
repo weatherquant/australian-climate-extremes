@@ -1,0 +1,125 @@
+---
+title: "Persistent Dry Seasons, Uncertain Change"
+subtitle: "A century-scale analysis of Australian rainfall-deficit duration and recovery, 1900–2018"
+author: "Jason West"
+date: "2026-12-16"
+format:
+  html:
+    toc: true
+    number-sections: true
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+*Study scope:* This working paper examines unusually dry regional seasons in AGCD v2 rainfall analyses. It does not equate every dry-season run with a hydrological drought. Observational and statistical limitations are discussed below.
+
+# Abstract
+
+We examine the occurrence, duration and recovery of unusually dry seasons in three Australian regions over 1900–2018, using a consistent Australian Gridded Climate Data (AGCD) version 2 monthly rainfall record. Rainfall was aggregated into 475 consecutive complete meteorological seasons per region. Dry seasons were defined by fixed, region- and season-specific historical 10th, 20th and 30th percentile thresholds. At the primary 20th-percentile threshold, 71, 62 and 75 dry-season episodes were identified in eastern Australia, southeastern Australia and southwestern Western Australia, respectively. Pooled dry-to-dry transition probabilities were 26.0%, 35.4% and 21.9%. Most observed episodes lasted one season, although the longest runs reached three to four seasons at this threshold. Logistic transition models allowing time-varying dry-state dependence did not establish systematic historical change. Five-year calendar-block bootstrap intervals for the mean-adjusted interaction were −3.03 to +2.11, −1.11 to +2.70 and −3.74 to +1.74 log-odds units, respectively. All included zero; the same conclusion held with three- and ten-year blocks. These results demonstrate measurable clustering of dry seasons but do not establish increasing or decreasing persistence over the historical record. Interpretation remains conditional on the regional masks, drought thresholds, observational analysis and dependence approximation.
+
+# Introduction
+
+A change in the frequency of dry seasons is not necessarily a change in their persistence. Water-resource and agricultural impacts depend not only on whether rainfall is unusually low, but also on the duration of deficits and the chance of recovery. This study distinguishes (i) dry-season occurrence, (ii) consecutive dry-season episodes, (iii) recovery from a dry state and (iv) change over time in the association between successive dry seasons. A lack of detectable trend is not evidence that the underlying persistence process is constant.
+
+# Data and regional definitions
+
+Monthly AGCD version 2 rainfall was acquired for 1900–2018 using regional OPeNDAP subsets. The 4,284 regional monthly observations cover southwestern Western Australia, southeastern Australia and eastern Australia (1,428 months each), with no missing regional monthly values in the acquired series. The regional boundaries are exploratory fixed grid-cell masks rather than official climate districts. Southeastern and eastern masks overlap and their estimates are not independent. One AGCD version is used throughout, avoiding a dataset-version splice, but historical station-network homogeneity has not been independently established.
+
+![Fixed AGCD grid-cell centres used for the regional rainfall averages. The regions are exploratory and overlap.](../../figures/australian_drought_persistence/09_regional_grid_masks.png){#fig-masks width=95%}
+
+Monthly totals were aggregated into meteorological seasons, with DJF labelled by its January year. The first complete season is MAM 1900 and the last is SON 2018, yielding 475 consecutive seasons per region.
+
+![Annual regional rainfall, 1900–2018, with a trailing 15-year descriptive mean.](../../figures/australian_drought_persistence/09_annual_rainfall_history.png){#fig-rainfall width=95%}
+
+# Statistical methods
+
+## Dry-season thresholds and episode definitions
+
+For each region and meteorological season, the dry threshold is the full-record 10th, 20th or 30th percentile of seasonal rainfall. A season is dry when its total is strictly below that threshold. Consecutive dry seasons form an episode; episodes at record boundaries are flagged as censored. The primary analysis uses the 20th percentile, while the other thresholds assess definition sensitivity. These are *relative dry-season episodes*, not accumulated-deficit hydrological droughts. Full-record thresholds are descriptive and use information unavailable to a historical real-time forecaster.
+
+## Transition probabilities and changing dependence
+
+The dry-to-dry probability is the proportion of seasons following a dry season that are also dry. Recovery is the complementary dry-to-wet probability; onset is the probability of becoming dry after a non-dry season. Three binomial transition models were fitted separately for each region and threshold: model A includes the previous dry state and meteorological season; model B adds time and a previous-state-by-time interaction; model C adds a preceding 20-year mean-rainfall predictor based only on earlier observations of the same meteorological season. All models use the same eligible transition records. The interaction coefficient describes a change in the *log-odds contrast* between previous dry and non-dry states, not a direct percentage change in persistence probability. AIC comparisons are exploratory.
+
+## Dependence-aware sensitivity
+
+Script 08 resampled calendar-year blocks of transition records with block lengths of 3, 5 and 10 years, using 500 replicates per comparison. Original lagged states were preserved within sampled records, so no artificial cross-block transitions were introduced. This is a dependence-aware sensitivity analysis, **not** a fully generative Markov bootstrap. Leave-one-year-out coefficient sensitivity was also calculated. Multiple regions and thresholds were explored without a formal multiplicity correction.
+
+# Results
+
+## Historical dry-season frequency
+
+![Decadal frequency of unusually dry seasons using the 20th-percentile definition. The final decade is incomplete.](../../figures/australian_drought_persistence/09_decadal_dry_frequency.png){#fig-frequency width=95%}
+
+Decadal dry-season frequencies fluctuate across the record. Because the percentile thresholds are fixed over the entire sample, these plots describe historical deviations from a common benchmark, but do not by themselves identify changes in persistence or establish trends.
+
+## Episode duration and severity
+
+| Region | Episodes | Longest run | Median duration | P(dry next season \| dry now) | P(recovery next season \| dry now) |
+|---|---:|---:|---:|---:|---:|
+| Eastern Australia | 71 | 3 seasons | 1 season | 26.0% | 74.0% |
+| Southeastern Australia | 62 | 4 seasons | 1 season | 35.4% | 64.6% |
+| Southwestern WA | 75 | 4 seasons | 1 season | 21.9% | 78.1% |
+
+At the primary threshold, southeastern Australia had the highest pooled persistence point estimate. No statistical comparison of regional differences is claimed. The median observed episode duration was one season in every region. At the broader 30th-percentile threshold, the longest observed run was six seasons in eastern Australia, four in southeastern Australia and five in southwestern WA.
+
+![Observed consecutive dry-season episode durations at the primary 20th-percentile threshold.](../../figures/australian_drought_persistence/08_dry_episode_durations.png){#fig-duration width=95%}
+
+Duration alone does not measure drought severity. An episode's accumulated rainfall deficit is the sum of its shortfalls relative to the relevant season-specific threshold.
+
+![Duration versus accumulated rainfall deficit for 20th-percentile episodes.](../../figures/australian_drought_persistence/09_duration_vs_deficit.png){#fig-deficit width=95%}
+
+![The eight longest observed episodes per region at the primary threshold.](../../figures/australian_drought_persistence/09_longest_dry_episodes.png){#fig-longest width=95%}
+
+## Recovery and multidecadal fluctuations
+
+| Region | Early recovery, 1920–1959 | Later recovery, 1960–2018 | Difference |
+|---|---:|---:|---:|
+| Eastern Australia | 24/30 (80.0%) | 36/47 (76.6%) | −3.4 percentage points |
+| Southeastern Australia | 25/36 (69.4%) | 24/39 (61.5%) | −7.9 percentage points |
+| Southwestern WA | 21/27 (77.8%) | 41/53 (77.4%) | −0.4 percentage points |
+
+These are descriptive recovery proportions with limited at-risk denominators. The larger apparent decline in southeastern Australia is not an established trend.
+
+![Early and late recovery proportions, with at-risk denominators labelled.](../../figures/australian_drought_persistence/08_early_late_recovery.png){#fig-recovery width=95%}
+
+Rolling 30-year dry-to-dry transition probabilities illustrate multidecadal fluctuations. Adjacent windows overlap heavily, so their variation is not independent evidence of long-term change.
+
+![Rolling 30-year persistence estimates for the primary dry-season threshold.](../../figures/australian_drought_persistence/09_rolling30_persistence.png){#fig-rolling width=95%}
+
+## Time-varying persistence and uncertainty
+
+| Region | Model C time interaction | 5-year block-bootstrap 95% interval | Fraction of bootstrap estimates positive |
+|---|---:|---:|---:|
+| Eastern Australia | −0.477 | −3.033 to +2.106 | 30.2% |
+| Southeastern Australia | +0.923 | −1.109 to +2.703 | 83.8% |
+| Southwestern WA | −1.231 | −3.744 to +1.738 | 18.6% |
+
+All intervals include zero, including those using three- and ten-year blocks. Fractions of positive bootstrap coefficients are *not Bayesian posterior probabilities*. The results do not establish systematic increases or decreases in dry-state dependence.
+
+At the primary threshold, AIC for models A/B/C was 398.78/402.25/401.50 in eastern Australia, 379.90/381.46/383.20 in southeastern Australia and 407.66/406.34/408.34 in southwestern WA. The slight AIC preference for model B in southwestern WA is too small to establish a trend.
+
+![Dependence-aware bootstrap uncertainty for changes in the dry-state log-odds contrast.](../../figures/australian_drought_persistence/08_block_bootstrap_persistence.png){#fig-bootstrap width=95%}
+
+## Threshold sensitivity
+
+Pooled persistence estimates change with the dry-season definition. At the 10th, 20th and 30th percentiles, respectively, eastern Australia's estimates were 16.7%, 26.0% and 34.0%; southeastern Australia's were 20.8%, 35.4% and 35.0%; and southwestern WA's were 14.6%, 21.9% and 33.3%. Broader thresholds naturally identify more dry seasons, changing the conditional transition base rate.
+
+![Pooled dry-to-dry persistence at the 10th, 20th and 30th percentile thresholds.](../../figures/australian_drought_persistence/09_threshold_sensitivity.png){#fig-threshold width=95%}
+
+# Discussion
+
+The three regions exhibit dry-season clustering, but the century-scale transition analyses do not demonstrate a systematic change in that clustering. The largest pooled persistence point estimate occurred in southeastern Australia, and its early-to-late recovery estimate decreased descriptively. Yet time-interaction uncertainty remains substantial and spans both increasing and decreasing dependence. This is a finding of **limited evidence for change**, not evidence that drought persistence is stable.
+
+Several distinctions matter. First, dry-season frequency and conditional persistence are different quantities. Second, duration and accumulated rainfall deficit are not interchangeable measures of severity. Third, these exploratory regional averages can obscure local droughts, and eastern and southeastern regional estimates are dependent because the masks overlap. Fourth, the AGCD v2 gridded analysis is not guaranteed homogeneous over 119 years despite using one product version. Finally, droughts based on accumulated multi-season deficits, soil moisture or hydrological storage may behave differently from consecutive below-percentile seasons.
+
+# Conclusions
+
+At a fixed 20th-percentile definition, unusually dry seasons clustered in the Australian regional rainfall records during 1900–2018. Most observed episodes lasted one season, although some lasted several consecutive seasons. The fitted logistic interactions and calendar-block bootstrap intervals did not establish a systematic historical change in persistence. These results motivate more targeted analysis of accumulated deficits, observational homogeneity and the separation of drought frequency from recovery dynamics, rather than a broad claim that Australian droughts are becoming more persistent.
+
+# Reproducibility and publication status
+
+The AGCD v2 regional monthly archive, episode histories, transition tables, model outputs and publication figures were generated using scripts 03–09 under `R/australian_drought_persistence/`. The main data and results are stored under `tables/australian_drought_persistence/`, and the figures under `figures/australian_drought_persistence/`. This manuscript is a **research working paper**, not a peer-reviewed article. A verified scientific bibliography, data-licence statement and independent observing-network sensitivity assessment remain to be completed before journal submission.
