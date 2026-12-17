@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-12-17">
+
+<title>When Australian Weather Catastrophes Cluster</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/clipboard/clipboard.min.js"></script>
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/quarto.js"></script>
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/popper.min.js"></script>
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/anchor.min.js"></script>
+<link href="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="australian_catastrophe_reinsurance_manuscript_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="australian_catastrophe_reinsurance_manuscript_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="australian_catastrophe_reinsurance_manuscript_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="australian_catastrophe_reinsurance_manuscript_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract"><span class="header-section-number">1</span> Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">2</span> 1. Introduction</a></li>
+  <li><a href="#data-and-comparability" id="toc-data-and-comparability" class="nav-link" data-scroll-target="#data-and-comparability"><span class="header-section-number">3</span> 2. Data and comparability</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods"><span class="header-section-number">4</span> 3. Methods</a>
+  <ul class="collapse">
+  <li><a href="#peril-specific-arrival-benchmarks" id="toc-peril-specific-arrival-benchmarks" class="nav-link" data-scroll-target="#peril-specific-arrival-benchmarks"><span class="header-section-number">4.1</span> 3.1 Peril-specific arrival benchmarks</a></li>
+  <li><a href="#compound-event-and-recovery-screens" id="toc-compound-event-and-recovery-screens" class="nav-link" data-scroll-target="#compound-event-and-recovery-screens"><span class="header-section-number">4.2</span> 3.2 Compound-event and recovery screens</a></li>
+  <li><a href="#annual-aggregate-loss-and-hypothetical-recovery-amplification" id="toc-annual-aggregate-loss-and-hypothetical-recovery-amplification" class="nav-link" data-scroll-target="#annual-aggregate-loss-and-hypothetical-recovery-amplification"><span class="header-section-number">4.3</span> 3.3 Annual aggregate loss and hypothetical recovery amplification</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">5</span> 4. Results</a>
+  <ul class="collapse">
+  <li><a href="#season-adjusted-clustering" id="toc-season-adjusted-clustering" class="nav-link" data-scroll-target="#season-adjusted-clustering"><span class="header-section-number">5.1</span> 4.1 Season-adjusted clustering</a></li>
+  <li><a href="#geographic-recurrence-remains-poorly-identified" id="toc-geographic-recurrence-remains-poorly-identified" class="nav-link" data-scroll-target="#geographic-recurrence-remains-poorly-identified"><span class="header-section-number">5.2</span> 4.2 Geographic recurrence remains poorly identified</a></li>
+  <li><a href="#aggregate-layer-timing-invariance" id="toc-aggregate-layer-timing-invariance" class="nav-link" data-scroll-target="#aggregate-layer-timing-invariance"><span class="header-section-number">5.3</span> 4.3 Aggregate-layer timing invariance</a></li>
+  <li><a href="#hypothetical-recovery-related-financial-effects" id="toc-hypothetical-recovery-related-financial-effects" class="nav-link" data-scroll-target="#hypothetical-recovery-related-financial-effects"><span class="header-section-number">5.4</span> 4.4 Hypothetical recovery-related financial effects</a></li>
+  <li><a href="#tail-influence-and-attachment-sensitivity" id="toc-tail-influence-and-attachment-sensitivity" class="nav-link" data-scroll-target="#tail-influence-and-attachment-sensitivity"><span class="header-section-number">5.5</span> 4.5 Tail influence and attachment sensitivity</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">6</span> 5. Discussion</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">7</span> 6. Conclusions</a></li>
+  <li><a href="#reproducibility-provenance-and-release-restrictions" id="toc-reproducibility-provenance-and-release-restrictions" class="nav-link" data-scroll-target="#reproducibility-provenance-and-release-restrictions"><span class="header-section-number">8</span> 7. Reproducibility, provenance and release restrictions</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">9</span> References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">When Australian Weather Catastrophes Cluster</h1>
+<p class="subtitle lead">Temporal dependence, recovery-risk scenarios and aggregate reinsurance protection</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Research working paper, not an insurance price
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The analysis combines recorded Australian insurance-industry catastrophe-event candidates with deliberately hypothetical contract and recovery scenarios. It does <strong>not</strong> estimate actual Australian reinsurance premiums, observed recovery amplification, or exposure-adjusted industry catastrophe risk. Event-level ICA records are not reproduced here.</p>
+</div>
+</div>
+<section id="abstract" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Abstract</h1>
+<p>We examine temporal clustering in Australian weather-event records and its potential consequences for aggregate catastrophe protection. A historical Insurance Council of Australia (ICA) workbook provides candidate weather-event dates, peril descriptions and selectively reported insured losses. For 1968–2025, 701 dated weather-event candidates entered the main timing analysis. After fitting separate calendar-month and linear-time Poisson reference rates by peril, non-cyclone events exhibited 53 adjacent event gaps of seven days or less, compared with a simulated expectation of 33.85 (Monte Carlo upper-tail probability approximately 0.005). Three-day gaps also exceeded the model reference (30 versus 16.61; probability approximately 0.008), whereas 14- and 30-day differences were less pronounced. These results are conditional on catalogue completeness, event definitions and the independent-arrival null. We then demonstrate that reallocating dates within the same year cannot alter an annual aggregate layer if counts and loss severities remain fixed. A hypothetical recovery-amplification mechanism breaks this invariance. Using 202 positive-reported non-cyclone losses from 1990–2025 and a 90-day exponential recovery constant, an assumed 25% amplification produced a paired mean difference of about A$20.1 million in annual simulated loss and A$1.80 million in illustrative expected layer payment between observed and within-month randomised timing. The latter Monte Carlo mean interval was A$0.45–3.06 million; this interval reflects simulation precision, not uncertainty about the amplification assumption or underlying insured exposure. The main contribution is a clear separation of statistical event clustering, physical compound hazards, loss-generating mechanisms and reinsurance contract design.</p>
+</section>
+<section id="introduction" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 1. Introduction</h1>
+<p>Extreme-weather events can arrive in quick succession, but three concepts must not be conflated: (i) calendar-time clustering of catalogue records, (ii) physically interacting or spatially overlapping hazards, and (iii) financially compounded insured damage during incomplete recovery. A national event catalogue may support the first question even when geographical footprints and insured-loss reporting are insufficient for the latter two. We investigate what can be learned without equating missing losses with zero, without treating seasonal cyclone occurrence as a novel result, and without claiming that simulated aggregate-layer payments are observed reinsurance premiums.</p>
+<p>A key mathematical observation is straightforward: if the annual aggregate insured loss is <span class="math inline">\(S=\sum_i L_i\)</span>, then permuting event dates within the year leaves <span class="math inline">\(S\)</span> and any annual layer payment <span class="math inline">\(\min\{(S-A)^+,U\}\)</span> unchanged. Timing matters financially only when it changes losses or contract mechanics. We study a transparent hypothetical recovery mechanism to illustrate that distinction.</p>
+</section>
+<section id="data-and-comparability" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 2. Data and comparability</h1>
+<p>The ICA historical catastrophe workbook was audited in scripts 01–03. We preserve original workbook rows, including <strong>497 records labelled <code>Undeclared</code></strong>, as separate candidate events under an explicit exploratory assumption. That is a record-counting rule, not independent verification that each row corresponds to a distinct physical weather system. CAT and SE declarations and weather/non-weather classifications were screened, with the source data retained locally.</p>
+<p>The main timing analysis uses 1968–2025 to avoid potentially incomplete endpoint years. It contains 701 weather-event candidates, including 445 cyclone and 256 non-cyclone candidates. The wider workbook spans 1967–2026, but source coverage, classification and declaration practices are not assumed constant. Source monetary values are the ICA’s reported <strong>2022-normalised losses</strong>, without an independently verified decomposition into inflation, rebuilding costs, exposure, insurance penetration or development in hazard-prone locations.</p>
+<div id="fig-annual" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_annual_event_counts.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Recorded annual weather-event candidates, not a complete meteorological event census.
+</figcaption>
+</figure>
+</div>
+<div id="fig-perils" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-perils-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_peril_mix.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perils-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Provisional weather-peril composition.
+</figcaption>
+</figure>
+</div>
+<div id="fig-completeness" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-completeness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_loss_completeness_decade.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-completeness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Normalised insured-loss reporting completeness by decade. Missing values are unknown, not zero.
+</figcaption>
+</figure>
+</div>
+<div id="fig-peril-coverage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-peril-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_peril_loss_coverage.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-peril-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Reported-loss completeness by peril and reporting era.
+</figcaption>
+</figure>
+</div>
+<p>The financial illustration selects <strong>202 positive-reported non-cyclone event losses from 1990–2025</strong>. This sample is not an unbiased sample of all Australian catastrophe damage. Its positive-loss reporting completeness was 94.0% among 215 candidate non-cyclone records during that period, compared with 92.3% for 2000–2025 and 89.2% for 2010–2025. These proportions do not correct for unrecorded events or historical changes in insured exposure.</p>
+<div id="fig-normalisation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-normalisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_normalisation_factor.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-normalisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Original-to-normalised ICA loss ratios by event decade. The components of the ICA adjustment have not been independently verified.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="methods" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 3. Methods</h1>
+<section id="peril-specific-arrival-benchmarks" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="peril-specific-arrival-benchmarks"><span class="header-section-number">4.1</span> 3.1 Peril-specific arrival benchmarks</h2>
+<p>Event starts were analysed by calendar month and peril. For each peril, a Poisson reference intensity includes a calendar-month factor and linear time trend, with month length as an exposure offset. These are baseline adjustments for established seasonal differences among cyclones, bushfires, floods, hail and storms. In particular, <strong>cyclone seasonality is a physical constraint, not a research discovery</strong>. Sea-surface temperature was not directly measured or modelled.</p>
+<p>Independent Poisson event dates were simulated within calendar months conditional on fitted monthly intensities. We compare observed adjacent gaps of at most 3, 7, 14 and 30 days with 1,000 reference simulations. The resulting Monte Carlo probabilities are exploratory, unadjusted for multiple windows and populations, and sensitive to ICA recording conventions.</p>
+<div id="fig-seasonality" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-seasonality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_peril_seasonality.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-seasonality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Peril-specific monthly occurrence patterns, used as model adjustments rather than claims of novelty.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="compound-event-and-recovery-screens" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="compound-event-and-recovery-screens"><span class="header-section-number">4.2</span> 3.2 Compound-event and recovery screens</h2>
+<p>We distinguish a <em>temporal cluster</em> from a <em>confirmed physical compound event</em>. Seven-day adjacent-gap clusters screen temporal proximity. Cross-peril pairs with matched town or postcode information screen possible geographically recurrent hazards, but do not prove a common meteorological system, overlapping property damage or incomplete recovery. For recovery scenarios, we consider 30, 90, 180 and 365 days and the exponential kernel <span class="math inline">\(\exp(-\Delta t/\tau)\)</span>. The recovery constant <span class="math inline">\(\tau\)</span> is an assumed parameter, not an estimated restoration time.</p>
+</section>
+<section id="annual-aggregate-loss-and-hypothetical-recovery-amplification" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="annual-aggregate-loss-and-hypothetical-recovery-amplification"><span class="header-section-number">4.3</span> 3.3 Annual aggregate loss and hypothetical recovery amplification</h2>
+<p>For event losses <span class="math inline">\(L_i\)</span> in a calendar year, define <span class="math inline">\(S=\sum_i L_i\)</span>. An illustrative annual aggregate layer pays</p>
+<p><span class="math display">\[X(S)=\min\{\max(S-A,0),U\},\]</span></p>
+<p>where <span class="math inline">\(A\)</span> is attachment and <span class="math inline">\(U\)</span> is the limit. Under fixed losses and event counts, changing within-year dates leaves <span class="math inline">\(S\)</span> and <span class="math inline">\(X(S)\)</span> unchanged exactly.</p>
+<p>A hypothetical recovery mechanism changes the <span class="math inline">\(j\)</span>th event’s loss to</p>
+<p><span class="math display">\[L_j^*=L_j\left[1+\alpha\exp(-\Delta t_j/\tau)\right],\]</span></p>
+<p>where <span class="math inline">\(\Delta t_j\)</span> is the interval since the preceding event and <span class="math inline">\(\alpha\)</span> is a <em>scenario</em> amplification factor (0, 0.10 or 0.25). This national timing stress does <strong>not</strong> identify repeat damage to the same insured property. We compare recorded dates with randomised dates within the same calendar months, preserving each simulated year’s positive-loss event set and severity values. The financial scenario uses 3,000 paired annual simulations.</p>
+<p>The baseline illustration uses attachment A$4.8041 billion and limit A$4.0260 billion, expressed in the ICA’s stated 2022-normalised monetary basis. These are hypothetical contract terms, not observed treaty terms. Conditional Monte Carlo precision is assessed using 2,000 bootstrap resamples of the paired simulation differences. We separately inspect calibration periods, large simulated-year influence and alternative attachment levels.</p>
+</section>
+</section>
+<section id="results" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 4. Results</h1>
+<section id="season-adjusted-clustering" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="season-adjusted-clustering"><span class="header-section-number">5.1</span> 4.1 Season-adjusted clustering</h2>
+<p>At seven days, non-cyclone events produced <strong>53</strong> adjacent short gaps against an expected <strong>33.85</strong> under peril-specific seasonal and linear-time independent arrivals, with a simulated 95% range of <strong>22–47</strong> and upper-tail Monte Carlo probability <strong>0.005</strong>. At three days the observed count was <strong>30</strong> against <strong>16.61</strong> (95% reference range <strong>9–25</strong>, probability <strong>0.008</strong>). At 14 and 30 days, the corresponding probabilities were <strong>0.134</strong> and <strong>0.160</strong>. Thus the excess is concentrated at short windows in this catalogue and model specification; it is not proof of self-excitation or physical compound hazards.</p>
+<p>For cyclones, the observed seven-day count was <strong>145</strong>, close to the simulated mean of <strong>144.63</strong> (probability <strong>0.493</strong>). This is a model adequacy comparison, not a claim that cyclones are physically independent.</p>
+<div id="fig-gaps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_clustering_windows.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Observed short gaps and independent-arrival null intervals by population and time window.
+</figcaption>
+</figure>
+</div>
+<div id="fig-excess" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-excess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_noncyclone_excess_gaps.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-excess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Excess non-cyclone short gaps relative to the fitted seasonal reference.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="geographic-recurrence-remains-poorly-identified" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="geographic-recurrence-remains-poorly-identified"><span class="header-section-number">5.2</span> 4.2 Geographic recurrence remains poorly identified</h2>
+<p>The seven-day non-cyclone pair screen identified 65 unordered pairs, of which 64 had unknown state overlap under the initial parsing. A broader recovery-period screen identified 3,269 candidate pairs within 90 days, but only <strong>16</strong> postcode/town matches; 3,246 had unknown geographical relationships. The postcode lookup successfully geocoded 10,258 <em>locality links</em>, but only <strong>57 of 704</strong> candidate weather records contained postcode information. These are not 10,258 distinct catastrophe locations.</p>
+<div id="fig-spatial-screen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_spatial_pair_screen.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Seven-day pair location-screen categories.
+</figcaption>
+</figure>
+</div>
+<div id="fig-postcode" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-postcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_postcode_coverage.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-postcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Geographic-data coverage of the ICA candidate events.
+</figcaption>
+</figure>
+</div>
+<div id="fig-recovery" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_recovery_window.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Candidate postcode/town recurrence under alternative assumed recovery windows.
+</figcaption>
+</figure>
+</div>
+<p>We therefore do not estimate a nationwide rate of <em>confirmed</em> recovery-period compounding. Same-location impacts, including cases such as repeated floods during incomplete community recovery, require independently verified footprints and recovery evidence.</p>
+</section>
+<section id="aggregate-layer-timing-invariance" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="aggregate-layer-timing-invariance"><span class="header-section-number">5.3</span> 4.3 Aggregate-layer timing invariance</h2>
+<p>With <span class="math inline">\(\alpha=0\)</span>, the paired simulation gave <strong>exactly zero</strong> change in annual aggregate losses and expected annual-layer payment across all recovery constants. This is a structural property of the contract and loss definition, not a statistically discovered effect.</p>
+<div id="fig-invariance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-invariance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_timing_invariance.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-invariance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Annual aggregate-layer invariance when the same losses are merely retimed.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="hypothetical-recovery-related-financial-effects" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="hypothetical-recovery-related-financial-effects"><span class="header-section-number">5.4</span> 4.4 Hypothetical recovery-related financial effects</h2>
+<p>At <span class="math inline">\(\tau=90\)</span> days and <span class="math inline">\(\alpha=0.25\)</span>, recorded versus within-month randomised timing produced a mean paired annual loss difference of <strong>A$20.07 million</strong> and a mean expected aggregate-layer payment difference of <strong>A$1.80 million</strong>. The latter’s conditional Monte Carlo bootstrap interval for the mean was <strong>A$0.45–3.06 million</strong>. With <span class="math inline">\(\alpha=0.10\)</span>, the corresponding layer difference was <strong>−A$0.26 million</strong>, with an interval of <strong>−A$0.72 million to +A$0.23 million</strong>. Neither is an empirical estimate of recovery-induced insured loss.</p>
+<p>At <span class="math inline">\(\alpha=0.25\)</span>, mean layer differences were approximately <strong>A$5.01m</strong>, <strong>A$1.80m</strong>, <strong>A$0.62m</strong> and <strong>A$0.16m</strong> for <span class="math inline">\(\tau=30,90,180,365\)</span> days. The shape and magnitude depend on the assumed damage-amplification mechanism and layer attachment.</p>
+<div id="fig-amplification" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-amplification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_recovery_scenario_uncertainty.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-amplification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Hypothetical recovery-amplification effects on expected aggregate-layer payments, with conditional Monte Carlo uncertainty.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="tail-influence-and-attachment-sensitivity" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="tail-influence-and-attachment-sensitivity"><span class="header-section-number">5.5</span> 4.5 Tail influence and attachment sensitivity</h2>
+<p>The 90-day, 25% scenario’s full-sample mean layer difference was A$1.80m; excluding the largest 1% of absolute paired differences increased the mean to A$3.02m. Rare simulated years materially influence the estimate. At 80th-, 90th- and 95th-percentile illustrative attachment levels, the observed-minus-randomised expected payment differences were approximately <strong>A$1.90m</strong>, <strong>A$1.80m</strong> and <strong>A$1.46m</strong>. These are scenario outputs rather than market pricing estimates.</p>
+<div id="fig-influence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-influence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_extreme_year_influence.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-influence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Sensitivity of timing effects to the largest simulated paired differences.
+</figcaption>
+</figure>
+</div>
+<div id="fig-attachment" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-attachment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/australian_catastrophe_reinsurance/11_attachment_sensitivity.png" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-attachment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Expected aggregate-layer payments under alternative illustrative attachment levels.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="discussion" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 5. Discussion</h1>
+<p>The empirical short-gap result is most apparent for non-cyclone weather-event candidates over three to seven days after accounting for peril-specific monthly seasonality and a linear frequency trend. However, ICA administrative classification, event splitting, missing records and nonstationary reporting may generate apparent dependence. Cross-peril proximity is not itself evidence of interacting physical hazards. Without credible event footprints, the national catalogue cannot identify repeat damage during incomplete recovery.</p>
+<p>The financial result is conceptually clearer than the empirical calibration: timing does not affect an additive annual aggregate-loss contract unless timing changes losses or treaty mechanics. Hypothetical recovery amplification can generate a nonzero timing effect, but its magnitude is sensitive to the assumed recovery time and amplification, selected positive-loss observations, attachment and rare simulated years. Conditional Monte Carlo intervals do not quantify the much larger uncertainty in these assumptions.</p>
+<p>ICA 2022-normalised losses improve the nominal comparability of reported monetary amounts, but we have not independently verified whether and how the methodology accounts for rebuilding costs, property exposure, insurance penetration, vulnerability and development in hazard-prone areas. It would be inappropriate to interpret residual trends as climate-driven without these adjustments. Equally, the positive-reported-loss sample is not a complete insurer portfolio. We therefore make no statement about actual reinsurance pricing, regulatory capital or historical premium trends.</p>
+</section>
+<section id="conclusions" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> 6. Conclusions</h1>
+<p>The ICA catalogue shows model-conditional excess short-term clustering among recorded non-cyclone weather events at three- and seven-day windows. The strongest mathematical conclusion is that event timing alone cannot alter an annual additive aggregate-loss layer when counts and severities are fixed. Additional timing-related financial effects require explicit mechanisms, such as incomplete-recovery vulnerability or occurrence-based treaty provisions. The illustrative recovery model generates small, scenario-dependent changes in expected aggregate-layer payments, but it does not establish observed additional insured damage. Better exposure-adjusted loss records and validated local footprints are needed before estimating real reinsurance consequences of compound Australian catastrophes.</p>
+</section>
+<section id="reproducibility-provenance-and-release-restrictions" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 7. Reproducibility, provenance and release restrictions</h1>
+<p>The analysis is implemented in R scripts 01–11 under <code>R/australian_catastrophe_reinsurance/</code>. Data products are under <code>tables/australian_catastrophe_reinsurance/</code>, and publication figures under <code>figures/australian_catastrophe_reinsurance/</code>. Scripts 01–02 audit the source; 03–05 construct timing and seasonality diagnostics; 06–08 screen compound recurrence and illustrative aggregate risk; 09–10 isolate timing and assess conditional simulation uncertainty; 11 prepares the figure suite. The ICA source workbook and event-level files remain local pending explicit data-use permission. The postcode reference file is likewise retained locally, subject to its licensing terms.</p>
+</section>
+<section id="references" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> References</h1>
+<ul>
+<li>Zscheischler, J., et al.&nbsp;(2020). <em>A typology of compound weather and climate events</em>. Nature Reviews Earth &amp; Environment. https://doi.org/10.1038/s43017-020-0060-z</li>
+<li>Bevacqua, E., et al.&nbsp;(2021). <em>Guidelines for Studying Diverse Types of Compound Weather and Climate Events</em>. Earth’s Future, 9. https://doi.org/10.1029/2021EF002340</li>
+<li>Insurance Council of Australia. <em>Historical Normalised Catastrophe Data</em>, October 2026 workbook. Source methodology and reuse permissions require confirmation.</li>
+<li>Proctor, M. <em>Australian Postcodes</em> locality-coordinate database. https://www.matthewproctor.com/australian_postcodes (geographical screening only).</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
