@@ -1,0 +1,148 @@
+---
+title: "When Australian Weather Catastrophes Cluster"
+subtitle: "Temporal dependence, recovery-risk scenarios and aggregate reinsurance protection"
+author: "Jason West"
+date: "2026-12-17"
+format:
+  html:
+    toc: true
+    number-sections: true
+    fig-cap-location: bottom
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+::: {.callout-important}
+## Research working paper, not an insurance price
+The analysis combines recorded Australian insurance-industry catastrophe-event candidates with deliberately hypothetical contract and recovery scenarios. It does **not** estimate actual Australian reinsurance premiums, observed recovery amplification, or exposure-adjusted industry catastrophe risk. Event-level ICA records are not reproduced here.
+:::
+
+# Abstract
+
+We examine temporal clustering in Australian weather-event records and its potential consequences for aggregate catastrophe protection. A historical Insurance Council of Australia (ICA) workbook provides candidate weather-event dates, peril descriptions and selectively reported insured losses. For 1968–2025, 701 dated weather-event candidates entered the main timing analysis. After fitting separate calendar-month and linear-time Poisson reference rates by peril, non-cyclone events exhibited 53 adjacent event gaps of seven days or less, compared with a simulated expectation of 33.85 (Monte Carlo upper-tail probability approximately 0.005). Three-day gaps also exceeded the model reference (30 versus 16.61; probability approximately 0.008), whereas 14- and 30-day differences were less pronounced. These results are conditional on catalogue completeness, event definitions and the independent-arrival null. We then demonstrate that reallocating dates within the same year cannot alter an annual aggregate layer if counts and loss severities remain fixed. A hypothetical recovery-amplification mechanism breaks this invariance. Using 202 positive-reported non-cyclone losses from 1990–2025 and a 90-day exponential recovery constant, an assumed 25% amplification produced a paired mean difference of about A$20.1 million in annual simulated loss and A$1.80 million in illustrative expected layer payment between observed and within-month randomised timing. The latter Monte Carlo mean interval was A$0.45–3.06 million; this interval reflects simulation precision, not uncertainty about the amplification assumption or underlying insured exposure. The main contribution is a clear separation of statistical event clustering, physical compound hazards, loss-generating mechanisms and reinsurance contract design.
+
+# 1. Introduction
+
+Extreme-weather events can arrive in quick succession, but three concepts must not be conflated: (i) calendar-time clustering of catalogue records, (ii) physically interacting or spatially overlapping hazards, and (iii) financially compounded insured damage during incomplete recovery. A national event catalogue may support the first question even when geographical footprints and insured-loss reporting are insufficient for the latter two. We investigate what can be learned without equating missing losses with zero, without treating seasonal cyclone occurrence as a novel result, and without claiming that simulated aggregate-layer payments are observed reinsurance premiums.
+
+A key mathematical observation is straightforward: if the annual aggregate insured loss is $S=\sum_i L_i$, then permuting event dates within the year leaves $S$ and any annual layer payment $\min\{(S-A)^+,U\}$ unchanged. Timing matters financially only when it changes losses or contract mechanics. We study a transparent hypothetical recovery mechanism to illustrate that distinction.
+
+# 2. Data and comparability
+
+The ICA historical catastrophe workbook was audited in scripts 01–03. We preserve original workbook rows, including **497 records labelled `Undeclared`**, as separate candidate events under an explicit exploratory assumption. That is a record-counting rule, not independent verification that each row corresponds to a distinct physical weather system. CAT and SE declarations and weather/non-weather classifications were screened, with the source data retained locally.
+
+The main timing analysis uses 1968–2025 to avoid potentially incomplete endpoint years. It contains 701 weather-event candidates, including 445 cyclone and 256 non-cyclone candidates. The wider workbook spans 1967–2026, but source coverage, classification and declaration practices are not assumed constant. Source monetary values are the ICA's reported **2022-normalised losses**, without an independently verified decomposition into inflation, rebuilding costs, exposure, insurance penetration or development in hazard-prone locations.
+
+![Recorded annual weather-event candidates, not a complete meteorological event census.](../../figures/australian_catastrophe_reinsurance/11_annual_event_counts.png){#fig-annual width=95%}
+
+![Provisional weather-peril composition.](../../figures/australian_catastrophe_reinsurance/11_peril_mix.png){#fig-perils width=95%}
+
+![Normalised insured-loss reporting completeness by decade. Missing values are unknown, not zero.](../../figures/australian_catastrophe_reinsurance/11_loss_completeness_decade.png){#fig-completeness width=95%}
+
+![Reported-loss completeness by peril and reporting era.](../../figures/australian_catastrophe_reinsurance/11_peril_loss_coverage.png){#fig-peril-coverage width=95%}
+
+The financial illustration selects **202 positive-reported non-cyclone event losses from 1990–2025**. This sample is not an unbiased sample of all Australian catastrophe damage. Its positive-loss reporting completeness was 94.0% among 215 candidate non-cyclone records during that period, compared with 92.3% for 2000–2025 and 89.2% for 2010–2025. These proportions do not correct for unrecorded events or historical changes in insured exposure.
+
+![Original-to-normalised ICA loss ratios by event decade. The components of the ICA adjustment have not been independently verified.](../../figures/australian_catastrophe_reinsurance/11_normalisation_factor.png){#fig-normalisation width=95%}
+
+# 3. Methods
+
+## 3.1 Peril-specific arrival benchmarks
+
+Event starts were analysed by calendar month and peril. For each peril, a Poisson reference intensity includes a calendar-month factor and linear time trend, with month length as an exposure offset. These are baseline adjustments for established seasonal differences among cyclones, bushfires, floods, hail and storms. In particular, **cyclone seasonality is a physical constraint, not a research discovery**. Sea-surface temperature was not directly measured or modelled.
+
+Independent Poisson event dates were simulated within calendar months conditional on fitted monthly intensities. We compare observed adjacent gaps of at most 3, 7, 14 and 30 days with 1,000 reference simulations. The resulting Monte Carlo probabilities are exploratory, unadjusted for multiple windows and populations, and sensitive to ICA recording conventions.
+
+![Peril-specific monthly occurrence patterns, used as model adjustments rather than claims of novelty.](../../figures/australian_catastrophe_reinsurance/11_peril_seasonality.png){#fig-seasonality width=95%}
+
+## 3.2 Compound-event and recovery screens
+
+We distinguish a *temporal cluster* from a *confirmed physical compound event*. Seven-day adjacent-gap clusters screen temporal proximity. Cross-peril pairs with matched town or postcode information screen possible geographically recurrent hazards, but do not prove a common meteorological system, overlapping property damage or incomplete recovery. For recovery scenarios, we consider 30, 90, 180 and 365 days and the exponential kernel $\exp(-\Delta t/\tau)$. The recovery constant $\tau$ is an assumed parameter, not an estimated restoration time.
+
+## 3.3 Annual aggregate loss and hypothetical recovery amplification
+
+For event losses $L_i$ in a calendar year, define $S=\sum_i L_i$. An illustrative annual aggregate layer pays
+
+$$X(S)=\min\{\max(S-A,0),U\},$$
+
+where $A$ is attachment and $U$ is the limit. Under fixed losses and event counts, changing within-year dates leaves $S$ and $X(S)$ unchanged exactly.
+
+A hypothetical recovery mechanism changes the $j$th event's loss to
+
+$$L_j^*=L_j\left[1+\alpha\exp(-\Delta t_j/\tau)\right],$$
+
+where $\Delta t_j$ is the interval since the preceding event and $\alpha$ is a *scenario* amplification factor (0, 0.10 or 0.25). This national timing stress does **not** identify repeat damage to the same insured property. We compare recorded dates with randomised dates within the same calendar months, preserving each simulated year's positive-loss event set and severity values. The financial scenario uses 3,000 paired annual simulations.
+
+The baseline illustration uses attachment A$4.8041 billion and limit A$4.0260 billion, expressed in the ICA's stated 2022-normalised monetary basis. These are hypothetical contract terms, not observed treaty terms. Conditional Monte Carlo precision is assessed using 2,000 bootstrap resamples of the paired simulation differences. We separately inspect calibration periods, large simulated-year influence and alternative attachment levels.
+
+# 4. Results
+
+## 4.1 Season-adjusted clustering
+
+At seven days, non-cyclone events produced **53** adjacent short gaps against an expected **33.85** under peril-specific seasonal and linear-time independent arrivals, with a simulated 95% range of **22–47** and upper-tail Monte Carlo probability **0.005**. At three days the observed count was **30** against **16.61** (95% reference range **9–25**, probability **0.008**). At 14 and 30 days, the corresponding probabilities were **0.134** and **0.160**. Thus the excess is concentrated at short windows in this catalogue and model specification; it is not proof of self-excitation or physical compound hazards.
+
+For cyclones, the observed seven-day count was **145**, close to the simulated mean of **144.63** (probability **0.493**). This is a model adequacy comparison, not a claim that cyclones are physically independent.
+
+![Observed short gaps and independent-arrival null intervals by population and time window.](../../figures/australian_catastrophe_reinsurance/11_clustering_windows.png){#fig-gaps width=95%}
+
+![Excess non-cyclone short gaps relative to the fitted seasonal reference.](../../figures/australian_catastrophe_reinsurance/11_noncyclone_excess_gaps.png){#fig-excess width=95%}
+
+## 4.2 Geographic recurrence remains poorly identified
+
+The seven-day non-cyclone pair screen identified 65 unordered pairs, of which 64 had unknown state overlap under the initial parsing. A broader recovery-period screen identified 3,269 candidate pairs within 90 days, but only **16** postcode/town matches; 3,246 had unknown geographical relationships. The postcode lookup successfully geocoded 10,258 *locality links*, but only **57 of 704** candidate weather records contained postcode information. These are not 10,258 distinct catastrophe locations.
+
+![Seven-day pair location-screen categories.](../../figures/australian_catastrophe_reinsurance/11_spatial_pair_screen.png){#fig-spatial-screen width=95%}
+
+![Geographic-data coverage of the ICA candidate events.](../../figures/australian_catastrophe_reinsurance/11_postcode_coverage.png){#fig-postcode width=95%}
+
+![Candidate postcode/town recurrence under alternative assumed recovery windows.](../../figures/australian_catastrophe_reinsurance/11_recovery_window.png){#fig-recovery width=95%}
+
+We therefore do not estimate a nationwide rate of *confirmed* recovery-period compounding. Same-location impacts, including cases such as repeated floods during incomplete community recovery, require independently verified footprints and recovery evidence.
+
+## 4.3 Aggregate-layer timing invariance
+
+With $\alpha=0$, the paired simulation gave **exactly zero** change in annual aggregate losses and expected annual-layer payment across all recovery constants. This is a structural property of the contract and loss definition, not a statistically discovered effect.
+
+![Annual aggregate-layer invariance when the same losses are merely retimed.](../../figures/australian_catastrophe_reinsurance/11_timing_invariance.png){#fig-invariance width=95%}
+
+## 4.4 Hypothetical recovery-related financial effects
+
+At $\tau=90$ days and $\alpha=0.25$, recorded versus within-month randomised timing produced a mean paired annual loss difference of **A$20.07 million** and a mean expected aggregate-layer payment difference of **A$1.80 million**. The latter's conditional Monte Carlo bootstrap interval for the mean was **A$0.45–3.06 million**. With $\alpha=0.10$, the corresponding layer difference was **−A$0.26 million**, with an interval of **−A$0.72 million to +A$0.23 million**. Neither is an empirical estimate of recovery-induced insured loss.
+
+At $\alpha=0.25$, mean layer differences were approximately **A$5.01m**, **A$1.80m**, **A$0.62m** and **A$0.16m** for $\tau=30,90,180,365$ days. The shape and magnitude depend on the assumed damage-amplification mechanism and layer attachment.
+
+![Hypothetical recovery-amplification effects on expected aggregate-layer payments, with conditional Monte Carlo uncertainty.](../../figures/australian_catastrophe_reinsurance/11_recovery_scenario_uncertainty.png){#fig-amplification width=95%}
+
+## 4.5 Tail influence and attachment sensitivity
+
+The 90-day, 25% scenario's full-sample mean layer difference was A$1.80m; excluding the largest 1% of absolute paired differences increased the mean to A$3.02m. Rare simulated years materially influence the estimate. At 80th-, 90th- and 95th-percentile illustrative attachment levels, the observed-minus-randomised expected payment differences were approximately **A$1.90m**, **A$1.80m** and **A$1.46m**. These are scenario outputs rather than market pricing estimates.
+
+![Sensitivity of timing effects to the largest simulated paired differences.](../../figures/australian_catastrophe_reinsurance/11_extreme_year_influence.png){#fig-influence width=95%}
+
+![Expected aggregate-layer payments under alternative illustrative attachment levels.](../../figures/australian_catastrophe_reinsurance/11_attachment_sensitivity.png){#fig-attachment width=95%}
+
+# 5. Discussion
+
+The empirical short-gap result is most apparent for non-cyclone weather-event candidates over three to seven days after accounting for peril-specific monthly seasonality and a linear frequency trend. However, ICA administrative classification, event splitting, missing records and nonstationary reporting may generate apparent dependence. Cross-peril proximity is not itself evidence of interacting physical hazards. Without credible event footprints, the national catalogue cannot identify repeat damage during incomplete recovery.
+
+The financial result is conceptually clearer than the empirical calibration: timing does not affect an additive annual aggregate-loss contract unless timing changes losses or treaty mechanics. Hypothetical recovery amplification can generate a nonzero timing effect, but its magnitude is sensitive to the assumed recovery time and amplification, selected positive-loss observations, attachment and rare simulated years. Conditional Monte Carlo intervals do not quantify the much larger uncertainty in these assumptions.
+
+ICA 2022-normalised losses improve the nominal comparability of reported monetary amounts, but we have not independently verified whether and how the methodology accounts for rebuilding costs, property exposure, insurance penetration, vulnerability and development in hazard-prone areas. It would be inappropriate to interpret residual trends as climate-driven without these adjustments. Equally, the positive-reported-loss sample is not a complete insurer portfolio. We therefore make no statement about actual reinsurance pricing, regulatory capital or historical premium trends.
+
+# 6. Conclusions
+
+The ICA catalogue shows model-conditional excess short-term clustering among recorded non-cyclone weather events at three- and seven-day windows. The strongest mathematical conclusion is that event timing alone cannot alter an annual additive aggregate-loss layer when counts and severities are fixed. Additional timing-related financial effects require explicit mechanisms, such as incomplete-recovery vulnerability or occurrence-based treaty provisions. The illustrative recovery model generates small, scenario-dependent changes in expected aggregate-layer payments, but it does not establish observed additional insured damage. Better exposure-adjusted loss records and validated local footprints are needed before estimating real reinsurance consequences of compound Australian catastrophes.
+
+# 7. Reproducibility, provenance and release restrictions
+
+The analysis is implemented in R scripts 01–11 under `R/australian_catastrophe_reinsurance/`. Data products are under `tables/australian_catastrophe_reinsurance/`, and publication figures under `figures/australian_catastrophe_reinsurance/`. Scripts 01–02 audit the source; 03–05 construct timing and seasonality diagnostics; 06–08 screen compound recurrence and illustrative aggregate risk; 09–10 isolate timing and assess conditional simulation uncertainty; 11 prepares the figure suite. The ICA source workbook and event-level files remain local pending explicit data-use permission. The postcode reference file is likewise retained locally, subject to its licensing terms.
+
+# References
+
+- Zscheischler, J., et al. (2020). *A typology of compound weather and climate events*. Nature Reviews Earth & Environment. https://doi.org/10.1038/s43017-020-0060-z
+- Bevacqua, E., et al. (2021). *Guidelines for Studying Diverse Types of Compound Weather and Climate Events*. Earth's Future, 9. https://doi.org/10.1029/2021EF002340
+- Insurance Council of Australia. *Historical Normalised Catastrophe Data*, October 2026 workbook. Source methodology and reuse permissions require confirmation.
+- Proctor, M. *Australian Postcodes* locality-coordinate database. https://www.matthewproctor.com/australian_postcodes (geographical screening only).
