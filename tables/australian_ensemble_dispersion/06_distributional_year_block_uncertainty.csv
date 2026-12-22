@@ -1,0 +1,7 @@
+scope,method,panel,years,mean_delta_crps,lower95,upper95,years_improved,years_worsened
+regional,gamma,Five-region pooled,9,-0.0252174582075618,-1.49616658470963,1.62762533033741,5,4
+regional,censored_normal,Five-region pooled,9,0.415838302280137,-0.56434998529395,1.3701703828371,3,6
+pooled,gamma,Five-region pooled,9,-0.362904417745245,-1.76913800787006,1.23085440931912,6,3
+pooled,censored_normal,Five-region pooled,9,0.116561420901575,-0.682884931615638,1.04646171137139,5,4
+regional,gamma,WA_cell,9,-1.81483046153598,-4.22996887443225,1.17123045478985,8,1
+regional,censored_normal,WA_cell,9,-1.23397993389116,-2.72252798177106,0.627151807978143,6,3

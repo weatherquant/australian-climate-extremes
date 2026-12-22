@@ -1,0 +1,55 @@
+method,mean_delta_crps,remaining_cases,excluded_year,panel
+bias_only,-0.348749399052155,8,2010,WA_cell
+spread_only,-0.543463418059173,8,2010,WA_cell
+bias_and_spread,-1.28930945937519,8,2010,WA_cell
+bias_only,-1.16392170914878,8,2011,WA_cell
+spread_only,0.243598840777485,8,2011,WA_cell
+bias_and_spread,-1.35120881516785,8,2011,WA_cell
+bias_only,-1.17572946227929,8,2012,WA_cell
+spread_only,0.211087441466791,8,2012,WA_cell
+bias_and_spread,-1.36068165576672,8,2012,WA_cell
+bias_only,-0.714091377207963,8,2013,WA_cell
+spread_only,0.0743484576471452,8,2013,WA_cell
+bias_and_spread,-0.993456730085553,8,2013,WA_cell
+bias_only,-1.50410723424009,8,2014,WA_cell
+spread_only,0.271948262485926,8,2014,WA_cell
+bias_and_spread,-1.67386732920436,8,2014,WA_cell
+bias_only,-0.71895116279948,8,2015,WA_cell
+spread_only,0.0573165588291371,8,2015,WA_cell
+bias_and_spread,-1.0198660457134,8,2015,WA_cell
+bias_only,-1.96893679492443,8,2016,WA_cell
+spread_only,0.0665906013520366,8,2016,WA_cell
+bias_and_spread,-2.42865676033974,8,2016,WA_cell
+bias_only,-0.399500309019015,8,2017,WA_cell
+spread_only,-0.33432237836758,8,2017,WA_cell
+bias_and_spread,-1.01876504267951,8,2017,WA_cell
+bias_only,-0.936632625589295,8,2018,WA_cell
+spread_only,0.0363619685118202,8,2018,WA_cell
+bias_and_spread,-1.15842947565704,8,2018,WA_cell
+bias_only,0.773977510921189,40,2010,Five-region pooled
+spread_only,-0.076233607684621,40,2010,Five-region pooled
+bias_and_spread,0.591034102175508,40,2010,Five-region pooled
+bias_only,0.287312094415774,40,2011,Five-region pooled
+spread_only,0.228664415559773,40,2011,Five-region pooled
+bias_and_spread,0.316609683886745,40,2011,Five-region pooled
+bias_only,0.224076638082835,40,2012,Five-region pooled
+spread_only,0.172433029194027,40,2012,Five-region pooled
+bias_and_spread,0.222053480707369,40,2012,Five-region pooled
+bias_only,0.448633718212206,40,2013,Five-region pooled
+spread_only,0.235089555578195,40,2013,Five-region pooled
+bias_and_spread,0.513800805686126,40,2013,Five-region pooled
+bias_only,0.0738257130631491,40,2014,Five-region pooled
+spread_only,0.102780314043351,40,2014,Five-region pooled
+bias_and_spread,-0.00011967724647437,40,2014,Five-region pooled
+bias_only,0.0640917618308758,40,2015,Five-region pooled
+spread_only,0.13977987709446,40,2015,Five-region pooled
+bias_and_spread,-0.0131833944545359,40,2015,Five-region pooled
+bias_only,0.323551448069626,40,2016,Five-region pooled
+spread_only,0.232302459770247,40,2016,Five-region pooled
+bias_and_spread,0.400443732794012,40,2016,Five-region pooled
+bias_only,0.584140259436706,40,2017,Five-region pooled
+spread_only,0.133385384204357,40,2017,Five-region pooled
+bias_and_spread,0.604724916672065,40,2017,Five-region pooled
+bias_only,0.620101078253344,40,2018,Five-region pooled
+spread_only,-0.0845838018633564,40,2018,Five-region pooled
+bias_and_spread,0.407425743035384,40,2018,Five-region pooled

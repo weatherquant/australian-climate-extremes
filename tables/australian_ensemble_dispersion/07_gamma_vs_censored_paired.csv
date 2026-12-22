@@ -1,0 +1,4 @@
+scope,panel,years,mean_gamma_minus_censored,lower95,upper95,years_gamma_better
+pooled,Five-region pooled,9,-0.479465838646823,-1.46010632800677,0.544433496801881,6
+regional,Five-region pooled,9,-0.441055760487694,-1.41227384637236,0.58698520298766,5
+regional,WA_cell,9,-0.5808505276448,-1.63692034004091,0.654315139413259,6

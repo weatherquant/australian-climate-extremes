@@ -1,0 +1,205 @@
+---
+title: "When Ensemble Spread Misrepresents Uncertainty"
+subtitle: "Dispersion, distributional calibration and probabilistic interpretation: an ACCESS-S2 long-range rainfall case study"
+author: "Jason West"
+date: "2026-12-22"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(data.table)
+library(ggplot2)
+root <- normalizePath('../..', mustWork = TRUE)
+tab <- file.path(root, 'tables', 'australian_ensemble_dispersion')
+fig <- file.path(root, 'figures', 'australian_ensemble_dispersion')
+read_result <- function(n) {
+ p <- file.path(tab, n)
+ if (!file.exists(p)) stop('Missing analysis output: ', p, '\nRun scripts 03-07 first.')
+ fread(p)
+}
+show_fig <- function(n, caption) {
+ p <- file.path(fig, n)
+ if (!file.exists(p)) return(invisible(NULL))
+ knitr::include_graphics(p)
+}
+```
+
+::: {.callout-note}
+## Case-study scope
+The analysis examines ACCESS-S2 long-range rainfall hindcasts for 2010–2018, using five Australian state aggregates and a WA grid cell. Each series has nine annual verification cases. The results are specific to this forecast setting; short-term weather, streamflow and flood ensembles are considered separately in the discussion.
+:::
+
+# Why an ensemble can be too wide and still be difficult to improve
+
+An ensemble forecast is an appealing way to communicate uncertainty: instead of a single future, it offers many plausible outcomes. But how much confidence should users place in the spread of those outcomes? If the ensemble is wider than the forecast errors suggest, should we simply narrow it? Our ACCESS-S2 case study provides a useful caution. The ensemble spread is large relative to ensemble-mean errors in most examined series, yet uniform spread contraction does not improve pooled mean CRPS. A gamma predictive distribution performs somewhat better, but its apparent advantage is small and uncertain.
+
+This paper makes two different contributions. First, it explains the distinction between **stochastic simulation** and **probabilistic prediction**. Second, it demonstrates, with a bounded Australian long-range rainfall sample, how dispersion diagnostics, calibration and proper scoring rules can tell different stories. Neither the conceptual distinction nor the postprocessing techniques are new; the value of this paper lies in the transparent case study and its limitations.
+
+# Stochastic is not synonymous with calibrated probabilistic
+
+A stochastic model includes random elements in the evolution of its simulated system. A probabilistic forecast assigns probabilities to future outcomes conditional on information available at the issue time. A physical ensemble can be turned into an empirical predictive distribution, but the ensemble members need not be exchangeable draws from the real-world conditional distribution. Model structure, initialization choices, time-lagging and postprocessing all matter.
+
+The empirical ensemble distribution is
+
+$$\widehat F_M(y)=\frac{1}{M}\sum_{m=1}^{M}\mathbf{1}(x_m\leq y).$$
+
+This is a mathematically valid distribution. Its *forecast reliability* is an empirical question. A single observed outcome outside the ensemble is not, by itself, proof of failure, particularly for overlapping conditional and climatological distributions (Kumar, 2025). Repeated observations, appropriate baselines and proper scoring rules are needed (Gneiting, Balabdaoui & Raftery, 2007).
+
+| Question | Stochastic ensemble | Probabilistic forecast |
+|---|---|---|
+| What is represented? | Model-generated trajectories | Uncertainty about the verifying outcome |
+| Is physical simulation necessary? | Usually in this context | No |
+| Are member proportions necessarily reliable? | No | Reliability must be assessed |
+| What is the standard of evidence? | Model plausibility and design | Calibration, sharpness and predictive skill |
+
+# What underdispersion and overdispersion mean
+
+A forecast is underdispersed when its predictive distribution is too narrow relative to the verifying uncertainty, and overdispersed when it is too broad. These are distributional properties, not synonyms for a large or small forecast error. A biased ensemble may also display distorted rank histograms or interval coverage. A spread-skill ratio is a useful diagnostic, but is not a full calibration test.
+
+For case $t$ with $M$ members, let $\bar x_t$ and $s_t^2$ denote the member mean and sample variance. We compare the corrected aggregate ensemble spread with RMSE:
+
+$$SSR=\frac{\sqrt{\overline{(M+1)s_t^2/M}}}{\sqrt{\overline{(y_t-\bar x_t)^2}}}.$$
+
+The finite-member factor presumes exchangeability; it is only a heuristic for the time-lagged ACCESS-S2 members. $SSR>1$ suggests excess spread relative to mean error, not that every forecast should be contracted.
+
+```{r}
+#| label: fig-spread
+#| fig-cap: "Ensemble spread versus absolute error for the examined March-reference cases."
+show_fig('03_spread_vs_absolute_error.png')
+```
+
+```{r}
+#| label: fig-ranks
+#| fig-cap: "Rank histograms are sparse: only nine observations occupy 28 possible ranks in each geographical series."
+show_fig('03_rank_histogram.png')
+```
+
+# The ACCESS-S2 case study
+
+The archive used here contains nine annual cases at one WA grid cell and 45 state-aggregate cases (nine years for each of NSW, QLD, SA, VIC and WA), each with 27 time-lagged members. Ensemble means recalculated from members matched the saved diagnostics to numerical precision. These are **54 matched cases, not 54 independent years**. The WA grid cell is not an independent sixth state.
+
+```{r}
+#| label: table-dispersion
+s <- read_result('03_dispersion_summary.csv')
+s[, .(region, cases, spread_skill_ratio=round(spread_skill_ratio,3),
+ mean_error_mm=round(mean_error_mm,1), coverage80=round(coverage80,3))] |>
+ knitr::kable(caption='Raw-ensemble diagnostics, 2010–2018. Negative mean error indicates a wet-biased ensemble mean.')
+```
+
+Most geographical series have an SSR above one. South Australia is below one. Mean observed-minus-forecast errors are negative across the series. This supports a *sample-specific* description of apparent excess spread and wet bias, not a general claim about ACCESS-S2 or Australian forecasting.
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "Nominal versus observed central interval coverage. With nine years per region, one outcome changes coverage by 11.1 percentage points."
+show_fig('03_interval_coverage.png')
+```
+
+# Why simple corrections did not work
+
+The first postprocessing experiment used leave-one-year-out cross-validation with simple, prespecified shrinkage adjustments to location and spread. For the five-region pooled sample, none improved mean CRPS over the raw ensemble. Spread-only adjustment changed mean CRPS by +0.120 mm, while bias-only changed it by +0.378 mm and joint adjustment by +0.338 mm. Positive values are worse. Their year-block bootstrap intervals all include zero.
+
+```{r}
+#| label: table-simple
+u <- read_result('04_year_block_uncertainty.csv')
+u[,.(panel,method,mean_delta_crps=round(mean_delta_crps,3),
+ lower95=round(lower95,3),upper95=round(upper95,3),years_improved,years_worsened)] |>
+ knitr::kable(caption='Adjusted minus raw CRPS (mm). Negative favours adjustment; bootstrap intervals are descriptive with nine years.')
+```
+
+The year-by-year results show why a correction that helps frequently may still lose on average. In the pooled series, spread contraction improved five of nine years, but deteriorated substantially in 2010 and 2018. This is a warning against treating a single spread factor as a universal repair.
+
+```{r}
+#| label: fig-year-contributions
+#| fig-cap: "Year-specific CRPS contributions reveal that a few deteriorations can offset several improvements."
+show_fig('05_annual_crps_contributions.png')
+```
+
+# Can a statistical predictive distribution help?
+
+A second experiment used parsimonious, strongly regularised gamma and censored-Gaussian predictive distributions. Both used forecast ensemble summaries and parameters estimated without the held-out year's observation. This follows the broader postprocessing motivation of Gneiting et al. (2005) and Fraley et al. (2011), without implementing their full methods. These are **simplified distributional analogues, not fully optimised EMOS or Bayesian model averaging**. Gamma respects positive rainfall and accommodates skewness; censored Gaussian creates a probability mass at zero. Neither model is guaranteed to improve tail behaviour.
+
+```{r}
+#| label: table-distributional
+z <- read_result('06_distributional_summary.csv')
+z[,.(scope,method,panel,mean_crps=round(mean_crps,3),
+ mean_delta_crps=round(mean_delta_crps,3),coverage80=round(coverage80,3))] |>
+ knitr::kable(caption='Leave-one-year-out distributional postprocessing. Negative CRPS change favours the fitted distribution.')
+```
+
+Pooled gamma achieved a mean CRPS of 20.402 mm compared with 20.765 mm for the raw five-region ensemble. This 0.363 mm reduction is modest, and its year-block bootstrap interval includes zero. At the WA grid cell, regional gamma improved mean CRPS by 1.815 mm, also with an interval including zero. The results are *suggestive*, not evidence of a reliably superior distribution.
+
+```{r}
+#| label: fig-distributional
+#| fig-cap: "Distributional CRPS changes relative to raw ACCESS-S2."
+show_fig('06_distributional_crps_comparison.png')
+```
+
+# Numerical and chronological validation
+
+Script 07 reproduced raw CRPS to within $3.27\times10^{-13}$ mm and distributional CRPS to within $5.68\times10^{-14}$ mm. These checks establish internal numerical agreement, not independent verification of forecast definitions.
+
+Forward-only evaluation used 2010–2012 as the first calibration history and verified 2013–2018, adding one prior year at a time. This is closer to a plausible operational training chronology than leave-one-year-out testing, though the underlying hindcasts are retrospective.
+
+```{r}
+#| label: table-forward
+fwd <- read_result('07_forward_only_summary.csv')
+fwd[,.(scope,method,panel,years,mean_crps=round(mean_crps,3),
+ mean_delta_raw=round(mean_delta_raw,3))] |>
+ knitr::kable(caption='Forward-only 2013–2018 evaluation. Negative mean delta favours the distributional forecast.')
+```
+
+Pooled gamma retained a small numerical advantage of 0.346 mm in mean CRPS over the raw five-region ensemble. The WA grid-cell gamma advantage was 1.641 mm. Gamma also scored lower than censored Gaussian on average in paired retrospective comparisons, but all bootstrap intervals included zero. These findings are compatible with a useful gamma construction; they do not establish a transferable operational improvement.
+
+```{r}
+#| label: fig-forward
+#| fig-cap: "Forward-only evaluation, using earlier years to calibrate later forecasts."
+show_fig('07_forward_only_crps.png')
+```
+
+# What climatology tells us, and what remains unresolved
+
+The saved climatological CRPS averaged 20.612 mm for the five-region nine-year sample, compared with 20.765 mm for raw ACCESS-S2 and 20.402 mm for pooled gamma. The apparent gamma advantage over saved climatology is just 0.210 mm. We have **not independently reconstructed the climatology's training windows**, so this is a descriptive comparison, not a formally established skill gain. The forecast accumulation window and whether the hindcasts correspond to products available to users at the time must also be documented from the original production scripts.
+
+# Why short-term weather and flood forecasts are different
+
+The statistical definitions of calibration and dispersion transfer across horizons; the empirical conclusions do not.
+
+| Dimension | ACCESS-S2 long-range rainfall | Short-range weather ensembles | Flood/streamflow ensembles |
+|---|---|---|---|
+| Main verification unit | Independent years/seasons | Many issue times, with temporal dependence | Events, catchments, leads and thresholds |
+| Important uncertainty | Climate variability, model and boundary-state errors | Initial-condition growth, model error | Rainfall forcing, antecedent wetness, hydrology and hydraulics |
+| Typical postprocessing | Strongly regularised, region/season dependent | Lead-, site- and regime-dependent EMOS/BMA | Joint flow and timing calibration; zero-inflation and thresholds |
+| Major risk | Apparent skill from very small samples | Dependence and changing weather regimes | Rare-event scarcity and nonlinear impact thresholds |
+
+An overdispersed long-range rainfall ensemble provides **no evidence** that tomorrow's temperature ensemble or a flood hydrograph ensemble is overdispersed. Those claims require their own archived forecasts, observations, issue times, lead-time definitions and independent tests.
+
+# Conclusions and publication boundaries
+
+1. In this bounded 2010–2018 ACCESS-S2 sample, ensemble spread was high relative to ensemble-mean error in most examined series, with apparent wet bias.
+2. Simple location and scale adjustments did not improve pooled mean out-of-year CRPS.
+3. A regularised gamma predictive distribution achieved modest numerical gains in pooled and forward-only tests; the WA grid-cell gains were larger. **None is established as robust by the available uncertainty intervals.**
+4. Statistical distributional fitting can improve the representation of uncertainty, but a plausible density or an attractive spread–skill ratio is not evidence of useful predictive skill.
+5. The strongest transferable lesson is methodological: stochastic ensemble generation and calibrated probabilistic prediction are related but distinct.
+
+
+
+# References
+
+- Fraley, C., Raftery, A. E., Gneiting, T., Sloughter, J. M., & Berrocal, V. J. (2011). Probabilistic weather forecasting in R. *The R Journal*, 3(1), 55–63. https://doi.org/10.32614/RJ-2011-009
+- Fraley, C., Raftery, A. E., & Gneiting, T. (2010). Calibrating multimodel forecast ensembles with exchangeable and missing members using Bayesian model averaging. *Monthly Weather Review*, 138(1), 190–202. https://doi.org/10.1175/2009MWR3046.1
+- Gneiting, T., Raftery, A. E., Westveld, A. H., III, & Goldman, T. (2005). Calibrated probabilistic forecasting using ensemble model output statistics and minimum CRPS estimation. *Monthly Weather Review*, 133(5), 1098–1118. https://doi.org/10.1175/MWR2904.1
+- Gneiting, T., Balabdaoui, F., & Raftery, A. E. (2007). Probabilistic forecasts, calibration and sharpness. *Journal of the Royal Statistical Society: Series B*, 69(2), 243–268. https://doi.org/10.1111/j.1467-9868.2007.00587.x
+- Kumar, A., Barnston, A. G., & Hoerling, M. P. (2001). Seasonal predictions, probabilistic verifications, and ensemble size. *Journal of Climate*, 14(7), 1671–1676.
+- Kumar, A. (2025, July 15). *The conundrum of using seasonal forecasts when climatological and conditional distributions overlap: The art of being wrong—and yet right*. LinkedIn essay. https://www.linkedin.com/pulse/conundrum-using-seasonal-forecasts-when-conditional-overlap-kumar-vco7e/
+
+The ACCESS-S2 case-study results are generated from the saved ensemble, observation and verification outputs in the `australian-climate-extremes` research project (scripts 01–07 in `R/australian_ensemble_dispersion/`).

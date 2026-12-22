@@ -1,0 +1,9 @@
+method,panel,mean_crps
+raw,Five-region pooled,20.7651130291014
+bias_only,Five-region pooled,21.1428586093554
+spread_only,Five-region pooled,20.8855149875344
+bias_and_spread,Five-region pooled,21.1032007394632
+raw,WA_cell,16.9675917238123
+bias_only,WA_cell,15.97530060445
+spread_only,WA_cell,16.9768657609949
+bias_and_spread,WA_cell,15.6015649111468

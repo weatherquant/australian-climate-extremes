@@ -1,0 +1,5 @@
+check,status,consequence
+Forecast accumulation window,NOT VERIFIED,Do not generalise to other forecast horizons
+Saved climatology training chronology,NOT VERIFIED,Saved climatology comparisons remain descriptive
+Independent operational forecast availability,NOT VERIFIED,LOYO hindcast tests are not operational verification
+Rare-tail sample adequacy,NOT VERIFIED,No claims about extreme-rainfall tail reliability
